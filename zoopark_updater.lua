@@ -49,7 +49,7 @@ end
 
 local function update()
     if REPO:find('YOUR_GITHUB_NICK', 1, true) then
-        say('set REPO at the top of zoopark_updater.lua first')
+        say('Не указан репозиторий в zoopark_updater.lua')
         return
     end
 
@@ -63,29 +63,29 @@ local function update()
     local tmpDir = dir .. '\\config'
     if not doesDirectoryExist(tmpDir) then createDirectory(tmpDir) end
 
-    say('checking for updates...')
+    say('Проверяю обновления...')
     local manifestPath = tmpDir .. '\\zoopark_version.tmp'
     if not download(base .. 'version.json' .. stamp, manifestPath) then
-        say('could not reach GitHub')
+        say('Не удалось подключиться к GitHub')
         return
     end
     local raw = readFile(manifestPath)
     os.remove(manifestPath)
     local ok, data = pcall(decodeJson, raw or '')
     if not ok or type(data) ~= 'table' or not data.version then
-        say('bad version.json in the repository')
+        say('В репозитории повреждён файл version.json')
         return
     end
 
     if not newer(data.version, current) then
-        say('you have the latest version (' .. current .. ')')
+        say('У вас последняя версия (' .. current .. ')')
         return
     end
 
-    say('downloading version ' .. tostring(data.version) .. '...')
+    say('Найдена новая версия ' .. tostring(data.version) .. ', скачиваю...')
     local newPath = tmpDir .. '\\zoopark_update.tmp'
     if not download(base .. 'zoopark.lua' .. stamp, newPath) then
-        say('download failed')
+        say('Не удалось скачать обновление')
         return
     end
     local code = readFile(newPath) or ''
@@ -94,7 +94,7 @@ local function update()
     -- the file must be complete, valid Lua and carry the announced version
     if #code < 50000 or not loadstring(code)
         or not code:find("\nversion = '" .. tostring(data.version) .. "'", 1, true) then
-        say('downloaded file is damaged, update skipped')
+        say('Файл обновления повреждён, обновление пропущено')
         return
     end
 
@@ -104,7 +104,7 @@ local function update()
     end
     local out = io.open(target, 'wb')
     if not out then
-        say('could not write zoopark.lua')
+        say('Не удалось записать zoopark.lua')
         return
     end
     local wrote = out:write(code)
@@ -114,11 +114,11 @@ local function update()
             local back = io.open(target, 'wb')
             if back then back:write(old) back:close() end
         end
-        say('write failed, previous version restored')
+        say('Не удалось записать файл, возвращена прошлая версия')
         return
     end
 
-    say('updated to ' .. tostring(data.version) .. ', reloading zoopark...')
+    say('Скрипт обновлён до версии ' .. tostring(data.version) .. ', перезагружаю zoopark...')
     wait(1000)
     local reloaded = false
     for _, sc in ipairs(script.list()) do
