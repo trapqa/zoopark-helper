@@ -97,6 +97,11 @@ local function update()
         say('Файл обновления повреждён, обновление пропущено')
         return
     end
+    -- the marker line is written in cp1251; if the repository copy was saved as UTF-8 it is not found
+    if not code:find('\239\240\238\226\229\240\234\224', 1, true) then
+        say('Файл на GitHub в неверной кодировке, обновление пропущено')
+        return
+    end
 
     if old then
         local bak = io.open(target .. '.bak', 'wb')
