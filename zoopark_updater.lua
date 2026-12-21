@@ -2,7 +2,7 @@ script_name('zoopark_updater')
 script_author('zoopark')
 script_version('1.0')
 
--- put your GitHub nickname and repository name here, for example 'ivan123/zoopark-helper'
+
 local REPO = 'trapqa/zoopark-helper'
 local BRANCH = 'main'
 
@@ -49,7 +49,7 @@ end
 
 local function update()
     if REPO:find('YOUR_GITHUB_NICK', 1, true) then
-        say('Не указан репозиторий в zoopark_updater.lua')
+        say('ГЌГҐ ГіГЄГ Г§Г Г­ Г°ГҐГЇГ®Г§ГЁГІГ®Г°ГЁГ© Гў zoopark_updater.lua')
         return
     end
 
@@ -63,29 +63,29 @@ local function update()
     local tmpDir = dir .. '\\config'
     if not doesDirectoryExist(tmpDir) then createDirectory(tmpDir) end
 
-    say('Проверяю обновления...')
+    say('ГЏГ°Г®ГўГҐГ°ГїГѕ Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГї...')
     local manifestPath = tmpDir .. '\\zoopark_version.tmp'
     if not download(base .. 'version.json' .. stamp, manifestPath) then
-        say('Не удалось подключиться к GitHub')
+        say('ГЌГҐ ГіГ¤Г Г«Г®Г±Гј ГЇГ®Г¤ГЄГ«ГѕГ·ГЁГІГјГ±Гї ГЄ GitHub')
         return
     end
     local raw = readFile(manifestPath)
     os.remove(manifestPath)
     local ok, data = pcall(decodeJson, raw or '')
     if not ok or type(data) ~= 'table' or not data.version then
-        say('В репозитории повреждён файл version.json')
+        say('Г‚ Г°ГҐГЇГ®Г§ГЁГІГ®Г°ГЁГЁ ГЇГ®ГўГ°ГҐГ¦Г¤ВёГ­ ГґГ Г©Г« version.json')
         return
     end
 
     if not newer(data.version, current) then
-        say('У вас последняя версия (' .. current .. ')')
+        say('Г“ ГўГ Г± ГЇГ®Г±Г«ГҐГ¤Г­ГїГї ГўГҐГ°Г±ГЁГї (' .. current .. ')')
         return
     end
 
-    say('Найдена новая версия ' .. tostring(data.version) .. ', скачиваю...')
+    say('ГЌГ Г©Г¤ГҐГ­Г  Г­Г®ГўГ Гї ГўГҐГ°Г±ГЁГї ' .. tostring(data.version) .. ', Г±ГЄГ Г·ГЁГўГ Гѕ...')
     local newPath = tmpDir .. '\\zoopark_update.tmp'
     if not download(base .. 'zoopark.lua' .. stamp, newPath) then
-        say('Не удалось скачать обновление')
+        say('ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г±ГЄГ Г·Г ГІГј Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ')
         return
     end
     local code = readFile(newPath) or ''
@@ -94,12 +94,12 @@ local function update()
     -- the file must be complete, valid Lua and carry the announced version
     if #code < 50000 or not loadstring(code)
         or not code:find("\nversion = '" .. tostring(data.version) .. "'", 1, true) then
-        say('Файл обновления повреждён, обновление пропущено')
+        say('Г”Г Г©Г« Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГї ГЇГ®ГўГ°ГҐГ¦Г¤ВёГ­, Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ ГЇГ°Г®ГЇГіГ№ГҐГ­Г®')
         return
     end
     -- the marker line is written in cp1251; if the repository copy was saved as UTF-8 it is not found
     if not code:find('\239\240\238\226\229\240\234\224', 1, true) then
-        say('Файл на GitHub в неверной кодировке, обновление пропущено')
+        say('Г”Г Г©Г« Г­Г  GitHub Гў Г­ГҐГўГҐГ°Г­Г®Г© ГЄГ®Г¤ГЁГ°Г®ГўГЄГҐ, Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ ГЇГ°Г®ГЇГіГ№ГҐГ­Г®')
         return
     end
 
@@ -109,7 +109,7 @@ local function update()
     end
     local out = io.open(target, 'wb')
     if not out then
-        say('Не удалось записать zoopark.lua')
+        say('ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г§Г ГЇГЁГ±Г ГІГј zoopark.lua')
         return
     end
     local wrote = out:write(code)
@@ -119,11 +119,11 @@ local function update()
             local back = io.open(target, 'wb')
             if back then back:write(old) back:close() end
         end
-        say('Не удалось записать файл, возвращена прошлая версия')
+        say('ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г§Г ГЇГЁГ±Г ГІГј ГґГ Г©Г«, ГўГ®Г§ГўГ°Г Г№ГҐГ­Г  ГЇГ°Г®ГёГ«Г Гї ГўГҐГ°Г±ГЁГї')
         return
     end
 
-    say('Скрипт обновлён до версии ' .. tostring(data.version) .. ', перезагружаю zoopark...')
+    say('Г‘ГЄГ°ГЁГЇГІ Г®ГЎГ­Г®ГўГ«ВёГ­ Г¤Г® ГўГҐГ°Г±ГЁГЁ ' .. tostring(data.version) .. ', ГЇГҐГ°ГҐГ§Г ГЈГ°ГіГ¦Г Гѕ zoopark...')
     wait(1000)
     local reloaded = false
     for _, sc in ipairs(script.list()) do
