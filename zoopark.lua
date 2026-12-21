@@ -28,7 +28,7 @@ textures = {
 	marker = nil
 }
 
-govno = {"Негде жить? Арендуйте номер", "Проживая в отеле, Вы получаете множество бонусов", "Подробнее: /hotel"}
+govno = {"ГЌГҐГЈГ¤ГҐ Г¦ГЁГІГј? ГЂГ°ГҐГ­Г¤ГіГ©ГІГҐ Г­Г®Г¬ГҐГ°", "ГЏГ°Г®Г¦ГЁГўГ Гї Гў Г®ГІГҐГ«ГҐ, Г‚Г» ГЇГ®Г«ГіГ·Г ГҐГІГҐ Г¬Г­Г®Г¦ГҐГ±ГІГўГ® ГЎГ®Г­ГіГ±Г®Гў", "ГЏГ®Г¤Г°Г®ГЎГ­ГҐГҐ: /hotel"}
 
 local hourValue = 12
 local weatherValue = 1
@@ -40,36 +40,36 @@ local renderMessages = {}
 local defaultAccent, defaultGoodColor, defaultBadColor = 0x83BDB5, 0x83BDB5, 0x83BDB5
 
 local themeColors = {
-    { key = 'Text',                 name = 'Текст',                            fixed = {0.13, 0.19, 0.18, 1.00} },
-    { key = 'TextDisabled',         name = 'Подсказки, неактивный текст',      fixed = {0.44, 0.54, 0.52, 1.00} },
-    { key = 'WindowBg',             name = 'Фон окна',                         base = 0.94, k = 0.05, a = 1.00 },
-    { key = 'ChildBg',              name = 'Фон бокового меню и блоков',       base = 0.91, k = 0.06, a = 1.00 },
-    { key = 'PopupBg',              name = 'Фон окон настроек и подсказок',    base = 0.94, k = 0.05, a = 0.98 },
-    { key = 'TitleBg',              name = 'Заголовок окна',                   base = 0.80, k = 0.18, a = 1.00 },
-    { key = 'TitleBgActive',        name = 'Заголовок окна (активное)',        base = 0.74, k = 0.24, a = 1.00 },
-    { key = 'TitleBgCollapsed',     name = 'Заголовок окна (свёрнутое)',       base = 0.80, k = 0.18, a = 0.75 },
-    { key = 'Border',               name = 'Рамки',                            fixed = {0.80, 0.89, 0.87, 0.80} },
-    { key = 'Separator',            name = 'Разделители',                      fixed = {0.83, 0.91, 0.89, 0.90} },
-    { key = 'SidebarLine',          name = 'Линия у бокового меню',            fixed = {0.82, 0.90, 0.88, 1.00}, custom = true },
-    { key = 'Button',               name = 'Кнопки, выбранная вкладка',        base = 0.76, k = 0.24, a = 1.00 },
-    { key = 'ButtonHovered',        name = 'Кнопки (наведение)',               base = 0.66, k = 0.30, a = 1.00 },
-    { key = 'ButtonActive',         name = 'Кнопки (нажатие), переключатели',  base = 0.56, k = 0.38, a = 1.00 },
-    { key = 'ButtonBorder',         name = 'Обводка кнопок',                   base = 0.55, k = 0.36, a = 1.00, custom = true },
-    { key = 'FrameBg',              name = 'Поля ввода',                       base = 0.95, k = 0.05, a = 1.00 },
-    { key = 'FrameBgHovered',       name = 'Поля ввода (наведение)',           base = 0.88, k = 0.12, a = 1.00 },
-    { key = 'FrameBgActive',        name = 'Поля ввода (нажатие)',             base = 0.82, k = 0.18, a = 1.00 },
-    { key = 'CheckMark',            name = 'Галочки',                          base = 0.00, k = 0.80, a = 1.00 },
-    { key = 'SliderGrab',           name = 'Ползунки',                         base = 0.00, k = 0.85, a = 1.00 },
-    { key = 'SliderGrabActive',     name = 'Ползунки (нажатие)',               base = 0.00, k = 0.70, a = 1.00 },
-    { key = 'Header',               name = 'Раскрывающиеся списки',            base = 0.74, k = 0.24, a = 1.00 },
-    { key = 'HeaderHovered',        name = 'Раскрывающиеся списки (наведение)', base = 0.66, k = 0.30, a = 1.00 },
-    { key = 'HeaderActive',         name = 'Раскрывающиеся списки (нажатие)',  base = 0.58, k = 0.36, a = 1.00 },
-    { key = 'ScrollbarBg',          name = 'Полоса прокрутки (фон)',           base = 0.84, k = 0.10, a = 0.60 },
-    { key = 'ScrollbarGrab',        name = 'Полоса прокрутки',                 base = 0.45, k = 0.45, a = 0.80 },
-    { key = 'ScrollbarGrabHovered', name = 'Полоса прокрутки (наведение)',     base = 0.35, k = 0.45, a = 0.80 },
-    { key = 'ScrollbarGrabActive',  name = 'Полоса прокрутки (нажатие)',       base = 0.25, k = 0.45, a = 1.00 },
-    { key = 'TextSelectedBg',       name = 'Выделение текста',                 fixed = {0.51, 0.74, 0.71, 0.35} },
-    { key = 'ModalWindowDimBg',     name = 'Затемнение под окнами настроек',   fixed = {0.15, 0.25, 0.23, 0.30} },
+    { key = 'Text',                 name = 'Г’ГҐГЄГ±ГІ',                            fixed = {0.13, 0.19, 0.18, 1.00} },
+    { key = 'TextDisabled',         name = 'ГЏГ®Г¤Г±ГЄГ Г§ГЄГЁ, Г­ГҐГ ГЄГІГЁГўГ­Г»Г© ГІГҐГЄГ±ГІ',      fixed = {0.44, 0.54, 0.52, 1.00} },
+    { key = 'WindowBg',             name = 'Г”Г®Г­ Г®ГЄГ­Г ',                         base = 0.94, k = 0.05, a = 1.00 },
+    { key = 'ChildBg',              name = 'Г”Г®Г­ ГЎГ®ГЄГ®ГўГ®ГЈГ® Г¬ГҐГ­Гѕ ГЁ ГЎГ«Г®ГЄГ®Гў',       base = 0.91, k = 0.06, a = 1.00 },
+    { key = 'PopupBg',              name = 'Г”Г®Г­ Г®ГЄГ®Г­ Г­Г Г±ГІГ°Г®ГҐГЄ ГЁ ГЇГ®Г¤Г±ГЄГ Г§Г®ГЄ',    base = 0.94, k = 0.05, a = 0.98 },
+    { key = 'TitleBg',              name = 'Г‡Г ГЈГ®Г«Г®ГўГ®ГЄ Г®ГЄГ­Г ',                   base = 0.80, k = 0.18, a = 1.00 },
+    { key = 'TitleBgActive',        name = 'Г‡Г ГЈГ®Г«Г®ГўГ®ГЄ Г®ГЄГ­Г  (Г ГЄГІГЁГўГ­Г®ГҐ)',        base = 0.74, k = 0.24, a = 1.00 },
+    { key = 'TitleBgCollapsed',     name = 'Г‡Г ГЈГ®Г«Г®ГўГ®ГЄ Г®ГЄГ­Г  (Г±ГўВёГ°Г­ГіГІГ®ГҐ)',       base = 0.80, k = 0.18, a = 0.75 },
+    { key = 'Border',               name = 'ГђГ Г¬ГЄГЁ',                            fixed = {0.80, 0.89, 0.87, 0.80} },
+    { key = 'Separator',            name = 'ГђГ Г§Г¤ГҐГ«ГЁГІГҐГ«ГЁ',                      fixed = {0.83, 0.91, 0.89, 0.90} },
+    { key = 'SidebarLine',          name = 'Г‹ГЁГ­ГЁГї Гі ГЎГ®ГЄГ®ГўГ®ГЈГ® Г¬ГҐГ­Гѕ',            fixed = {0.82, 0.90, 0.88, 1.00}, custom = true },
+    { key = 'Button',               name = 'ГЉГ­Г®ГЇГЄГЁ, ГўГ»ГЎГ°Г Г­Г­Г Гї ГўГЄГ«Г Г¤ГЄГ ',        base = 0.76, k = 0.24, a = 1.00 },
+    { key = 'ButtonHovered',        name = 'ГЉГ­Г®ГЇГЄГЁ (Г­Г ГўГҐГ¤ГҐГ­ГЁГҐ)',               base = 0.66, k = 0.30, a = 1.00 },
+    { key = 'ButtonActive',         name = 'ГЉГ­Г®ГЇГЄГЁ (Г­Г Г¦Г ГІГЁГҐ), ГЇГҐГ°ГҐГЄГ«ГѕГ·Г ГІГҐГ«ГЁ',  base = 0.56, k = 0.38, a = 1.00 },
+    { key = 'ButtonBorder',         name = 'ГЋГЎГўГ®Г¤ГЄГ  ГЄГ­Г®ГЇГ®ГЄ',                   base = 0.55, k = 0.36, a = 1.00, custom = true },
+    { key = 'FrameBg',              name = 'ГЏГ®Г«Гї ГўГўГ®Г¤Г ',                       base = 0.95, k = 0.05, a = 1.00 },
+    { key = 'FrameBgHovered',       name = 'ГЏГ®Г«Гї ГўГўГ®Г¤Г  (Г­Г ГўГҐГ¤ГҐГ­ГЁГҐ)',           base = 0.88, k = 0.12, a = 1.00 },
+    { key = 'FrameBgActive',        name = 'ГЏГ®Г«Гї ГўГўГ®Г¤Г  (Г­Г Г¦Г ГІГЁГҐ)',             base = 0.82, k = 0.18, a = 1.00 },
+    { key = 'CheckMark',            name = 'ГѓГ Г«Г®Г·ГЄГЁ',                          base = 0.00, k = 0.80, a = 1.00 },
+    { key = 'SliderGrab',           name = 'ГЏГ®Г«Г§ГіГ­ГЄГЁ',                         base = 0.00, k = 0.85, a = 1.00 },
+    { key = 'SliderGrabActive',     name = 'ГЏГ®Г«Г§ГіГ­ГЄГЁ (Г­Г Г¦Г ГІГЁГҐ)',               base = 0.00, k = 0.70, a = 1.00 },
+    { key = 'Header',               name = 'ГђГ Г±ГЄГ°Г»ГўГ ГѕГ№ГЁГҐГ±Гї Г±ГЇГЁГ±ГЄГЁ',            base = 0.74, k = 0.24, a = 1.00 },
+    { key = 'HeaderHovered',        name = 'ГђГ Г±ГЄГ°Г»ГўГ ГѕГ№ГЁГҐГ±Гї Г±ГЇГЁГ±ГЄГЁ (Г­Г ГўГҐГ¤ГҐГ­ГЁГҐ)', base = 0.66, k = 0.30, a = 1.00 },
+    { key = 'HeaderActive',         name = 'ГђГ Г±ГЄГ°Г»ГўГ ГѕГ№ГЁГҐГ±Гї Г±ГЇГЁГ±ГЄГЁ (Г­Г Г¦Г ГІГЁГҐ)',  base = 0.58, k = 0.36, a = 1.00 },
+    { key = 'ScrollbarBg',          name = 'ГЏГ®Г«Г®Г±Г  ГЇГ°Г®ГЄГ°ГіГІГЄГЁ (ГґГ®Г­)',           base = 0.84, k = 0.10, a = 0.60 },
+    { key = 'ScrollbarGrab',        name = 'ГЏГ®Г«Г®Г±Г  ГЇГ°Г®ГЄГ°ГіГІГЄГЁ',                 base = 0.45, k = 0.45, a = 0.80 },
+    { key = 'ScrollbarGrabHovered', name = 'ГЏГ®Г«Г®Г±Г  ГЇГ°Г®ГЄГ°ГіГІГЄГЁ (Г­Г ГўГҐГ¤ГҐГ­ГЁГҐ)',     base = 0.35, k = 0.45, a = 0.80 },
+    { key = 'ScrollbarGrabActive',  name = 'ГЏГ®Г«Г®Г±Г  ГЇГ°Г®ГЄГ°ГіГІГЄГЁ (Г­Г Г¦Г ГІГЁГҐ)',       base = 0.25, k = 0.45, a = 1.00 },
+    { key = 'TextSelectedBg',       name = 'Г‚Г»Г¤ГҐГ«ГҐГ­ГЁГҐ ГІГҐГЄГ±ГІГ ',                 fixed = {0.51, 0.74, 0.71, 0.35} },
+    { key = 'ModalWindowDimBg',     name = 'Г‡Г ГІГҐГ¬Г­ГҐГ­ГЁГҐ ГЇГ®Г¤ Г®ГЄГ­Г Г¬ГЁ Г­Г Г±ГІГ°Г®ГҐГЄ',   fixed = {0.15, 0.25, 0.23, 0.30} },
 }
 
 local function toArgb(r, g, b, a)
@@ -516,8 +516,8 @@ local plusChatFont = nil
 local plusChatChangePos = false
 local fontFlag = require('moonloader').font_flag
 local plusChatStyleFlags = {
-    {'Жирный', fontFlag.BOLD}, {'Курсив', fontFlag.ITALICS},
-    {'Обводка', fontFlag.BORDER}, {'Тень', fontFlag.SHADOW},
+    {'Г†ГЁГ°Г­Г»Г©', fontFlag.BOLD}, {'ГЉГіГ°Г±ГЁГў', fontFlag.ITALICS},
+    {'ГЋГЎГўГ®Г¤ГЄГ ', fontFlag.BORDER}, {'Г’ГҐГ­Гј', fontFlag.SHADOW},
 }
 
 resX, resY = getScreenResolution()
@@ -615,9 +615,9 @@ end
 reconnectState = { id = 0, busy = false }
 
 function reconnectNickError(nick)
-    if #nick < 3 or #nick > 24 then return 'Ник должен быть от 3 до 24 символов' end
+    if #nick < 3 or #nick > 24 then return 'ГЌГЁГЄ Г¤Г®Г«Г¦ГҐГ­ ГЎГ»ГІГј Г®ГІ 3 Г¤Г® 24 Г±ГЁГ¬ГўГ®Г«Г®Гў' end
     if not nick:match('^[%w_%.=@%(%)%$%[%]]+$') then
-        return 'В нике можно только английские буквы, цифры и _ . = @ ( ) $ [ ]'
+        return 'Г‚ Г­ГЁГЄГҐ Г¬Г®Г¦Г­Г® ГІГ®Г«ГјГЄГ® Г Г­ГЈГ«ГЁГ©Г±ГЄГЁГҐ ГЎГіГЄГўГ», Г¶ГЁГґГ°Г» ГЁ _ . = @ ( ) $ [ ]'
     end
 end
 
@@ -647,7 +647,7 @@ function reconnectCancel()
     reconnectState.id = reconnectState.id + 1
     reconnectState.busy = false
     pcall(sampSetGamestate, 0)
-    msg('Подключение отменено', 'bad')
+    msg('ГЏГ®Г¤ГЄГ«ГѕГ·ГҐГ­ГЁГҐ Г®ГІГ¬ГҐГ­ГҐГ­Г®', 'bad')
 end
 
 function reconnectStart(t)
@@ -686,20 +686,20 @@ function reconnectStart(t)
     end
     lua_thread.create(function()
         for n = 1, 3 do
-            msg((n == 1 and 'Подключаемся к ' or 'Не получилось, пробуем ещё раз: ') .. t.name ..
-                (n > 1 and string.format(' (%d из 3)', n) or ''), 'good')
+            msg((n == 1 and 'ГЏГ®Г¤ГЄГ«ГѕГ·Г ГҐГ¬Г±Гї ГЄ ' or 'ГЌГҐ ГЇГ®Г«ГіГ·ГЁГ«Г®Г±Гј, ГЇГ°Г®ГЎГіГҐГ¬ ГҐГ№Вё Г°Г Г§: ') .. t.name ..
+                (n > 1 and string.format(' (%d ГЁГ§ 3)', n) or ''), 'good')
             local ok, res = pcall(attempt)
             if not alive() then return end
             if not ok then
-                print('[zoopark] реконнект: ' .. tostring(res))
+                print('[zoopark] Г°ГҐГЄГ®Г­Г­ГҐГЄГІ: ' .. tostring(res))
             elseif res then
                 R.busy = false
-                msg('Вы на сервере ' .. t.name .. (t.nick and ('. Ник: ' .. t.nick) or ''), 'good')
+                msg('Г‚Г» Г­Г  Г±ГҐГ°ГўГҐГ°ГҐ ' .. t.name .. (t.nick and ('. ГЌГЁГЄ: ' .. t.nick) or ''), 'good')
                 return
             end
         end
         R.busy = false
-        msg('Не удалось зайти на ' .. t.name .. '. Сервер не отвечает или не пускает.', 'bad')
+        msg('ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г§Г Г©ГІГЁ Г­Г  ' .. t.name .. '. Г‘ГҐГ°ГўГҐГ° Г­ГҐ Г®ГІГўГҐГ·Г ГҐГІ ГЁГ«ГЁ Г­ГҐ ГЇГіГ±ГЄГ ГҐГІ.', 'bad')
     end)
 end
 
@@ -766,7 +766,7 @@ function setWp(x, y, z)
     wpCar = nil
 end
 
--- лок на свою тачку: пока активен, сесть можно только в нее
+-- Г«Г®ГЄ Г­Г  Г±ГўГ®Гѕ ГІГ Г·ГЄГі: ГЇГ®ГЄГ  Г ГЄГІГЁГўГҐГ­, Г±ГҐГ±ГІГј Г¬Г®Г¦Г­Г® ГІГ®Г«ГјГЄГ® Гў Г­ГҐГҐ
 carLock = { id = nil, wasOut = false, saved = {} }
 
 function carLockOff()
@@ -776,12 +776,12 @@ function carLockOff()
     carLock.saved, carLock.id, carLock.wasOut = {}, nil, false
 end
 
--- точка посадки: у водительской двери, у автобусов спереди справа
+-- ГІГ®Г·ГЄГ  ГЇГ®Г±Г Г¤ГЄГЁ: Гі ГўГ®Г¤ГЁГІГҐГ«ГјГ±ГЄГ®Г© Г¤ГўГҐГ°ГЁ, Гі Г ГўГІГ®ГЎГіГ±Г®Гў Г±ГЇГҐГ°ГҐГ¤ГЁ Г±ГЇГ°Г ГўГ 
 local function doorKey(model)
     return tostring(model) .. (wpSide == 'p' and 'p' or '')
 end
 
--- мото и летающий транспорт (метка где вышел): спрашиваем игру, плюс тип из памяти и ширина модели
+-- Г¬Г®ГІГ® ГЁ Г«ГҐГІГ ГѕГ№ГЁГ© ГІГ°Г Г­Г±ГЇГ®Г°ГІ (Г¬ГҐГІГЄГ  ГЈГ¤ГҐ ГўГ»ГёГҐГ«): Г±ГЇГ°Г ГёГЁГўГ ГҐГ¬ ГЁГЈГ°Гі, ГЇГ«ГѕГ± ГІГЁГЇ ГЁГ§ ГЇГ Г¬ГїГІГЁ ГЁ ГёГЁГ°ГЁГ­Г  Г¬Г®Г¤ГҐГ«ГЁ
 local bikeModels = {}
 for _, m in ipairs({448, 461, 462, 463, 468, 471, 481, 509, 510, 521, 522, 523, 581, 586}) do
     bikeModels[m] = true
@@ -809,7 +809,7 @@ local function doorOffset(model, exitOnly)
     return x, 0.0
 end
 
--- смещение игрока относительно транспорта (вправо, вперед)
+-- Г±Г¬ГҐГ№ГҐГ­ГЁГҐ ГЁГЈГ°Г®ГЄГ  Г®ГІГ­Г®Г±ГЁГІГҐГ«ГјГ­Г® ГІГ°Г Г­Г±ГЇГ®Г°ГІГ  (ГўГЇГ°Г ГўГ®, ГўГЇГҐГ°ГҐГ¤)
 local function playerOffset(car)
     local cx, cy = getCarCoordinates(car)
     local px, py = getCharCoordinates(PLAYER_PED)
@@ -824,12 +824,12 @@ local function wpCarHandle()
     if ok and doesVehicleExist(car) then return car end
 end
 
--- точка едет вместе с машиной; если машина не прогружена, остается последняя
+-- ГІГ®Г·ГЄГ  ГҐГ¤ГҐГІ ГўГ¬ГҐГ±ГІГҐ Г± Г¬Г ГёГЁГ­Г®Г©; ГҐГ±Г«ГЁ Г¬Г ГёГЁГ­Г  Г­ГҐ ГЇГ°Г®ГЈГ°ГіГ¦ГҐГ­Г , Г®Г±ГІГ ГҐГІГ±Гї ГЇГ®Г±Г«ГҐГ¤Г­ГїГї
 function updateDoorWp()
     local car = hasWp and wpCarHandle()
     if not car then return end
     local x, y = doorOffset(getCarModel(car), useExitPoint(car))
-    -- летающий транспорт без ручной точки: там, где вышел
+    -- Г«ГҐГІГ ГѕГ№ГЁГ© ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЎГҐГ§ Г°ГіГ·Г­Г®Г© ГІГ®Г·ГЄГЁ: ГІГ Г¬, ГЈГ¤ГҐ ГўГ»ГёГҐГ«
     if not x then
         if not wpExit then return end
         x, y = wpExit.x, wpExit.y
@@ -837,11 +837,11 @@ function updateDoorWp()
     wpX, wpY, wpZ = getOffsetFromCarInWorldCoords(car, x, y, 0.0)
 end
 
--- ручная поправка: встать где удобно садиться и запомнить для этой модели
+-- Г°ГіГ·Г­Г Гї ГЇГ®ГЇГ°Г ГўГЄГ : ГўГ±ГІГ ГІГј ГЈГ¤ГҐ ГіГ¤Г®ГЎГ­Г® Г±Г Г¤ГЁГІГјГ±Гї ГЁ Г§Г ГЇГ®Г¬Г­ГЁГІГј Г¤Г«Гї ГЅГІГ®Г© Г¬Г®Г¤ГҐГ«ГЁ
 function saveDoorPoint()
     local car = wpCarHandle()
     if not car or isCharInAnyCar(PLAYER_PED) then
-        return msg('Сначала поставь метку в машине, потом выйди и встань у двери.', 'bad')
+        return msg('Г‘Г­Г Г·Г Г«Г  ГЇГ®Г±ГІГ ГўГј Г¬ГҐГІГЄГі Гў Г¬Г ГёГЁГ­ГҐ, ГЇГ®ГІГ®Г¬ ГўГ»Г©Г¤ГЁ ГЁ ГўГ±ГІГ Г­Гј Гі Г¤ГўГҐГ°ГЁ.', 'bad')
     end
     local cx, cy = getCarCoordinates(car)
     local px, py = getCharCoordinates(PLAYER_PED)
@@ -849,13 +849,13 @@ function saveDoorPoint()
     local dx, dy = px - cx, py - cy
     local x = dx * math.cos(h) + dy * math.sin(h)
     local y = -dx * math.sin(h) + dy * math.cos(h)
-    if math.abs(x) > 12 or math.abs(y) > 15 then return msg('Слишком далеко от машины.', 'bad') end
+    if math.abs(x) > 12 or math.abs(y) > 15 then return msg('Г‘Г«ГЁГёГЄГ®Г¬ Г¤Г Г«ГҐГЄГ® Г®ГІ Г¬Г ГёГЁГ­Г».', 'bad') end
     config.doorpts[doorKey(getCarModel(car))] = string.format('%.2f;%.2f', x, y)
     inicfg.save(config, 'zoopark')
-    msg('Точка посадки для этой модели сохранена.', 'good')
+    msg('Г’Г®Г·ГЄГ  ГЇГ®Г±Г Г¤ГЄГЁ Г¤Г«Гї ГЅГІГ®Г© Г¬Г®Г¤ГҐГ«ГЁ Г±Г®ГµГ°Г Г­ГҐГ­Г .', 'good')
 end
 
--- удаляет все сохраненные точки посадки и снимает текущую метку
+-- ГіГ¤Г Г«ГїГҐГІ ГўГ±ГҐ Г±Г®ГµГ°Г Г­ГҐГ­Г­Г»ГҐ ГІГ®Г·ГЄГЁ ГЇГ®Г±Г Г¤ГЄГЁ ГЁ Г±Г­ГЁГ¬Г ГҐГІ ГІГҐГЄГіГ№ГіГѕ Г¬ГҐГІГЄГі
 function resetDoorPoints()
     config.doorpts = {}
     inicfg.save(config, 'zoopark')
@@ -880,14 +880,14 @@ function carLockSet()
         end
     end
     if not car then
-        if config.additional.carlock then msg('Рядом нет машины, лок не включен.', 'bad') end
+        if config.additional.carlock then msg('ГђГїГ¤Г®Г¬ Г­ГҐГІ Г¬Г ГёГЁГ­Г», Г«Г®ГЄ Г­ГҐ ГўГЄГ«ГѕГ·ГҐГ­.', 'bad') end
         return
     end
     local ok, id = sampGetVehicleIdByCarHandle(car)
-    if not ok then return msg('Не удалось определить машину.', 'bad') end
+    if not ok then return msg('ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г®ГЇГ°ГҐГ¤ГҐГ«ГЁГІГј Г¬Г ГёГЁГ­Гі.', 'bad') end
     wpCar, wpState.wasOut = id, false
     wpAir = isCharInAnyHeli(PLAYER_PED) or isCharInAnyPlane(PLAYER_PED) or isCharOnAnyBike(PLAYER_PED)
-    -- сторона: по месту в салоне или с какого бока стоим
+    -- Г±ГІГ®Г°Г®Г­Г : ГЇГ® Г¬ГҐГ±ГІГі Гў Г±Г Г«Г®Г­ГҐ ГЁГ«ГЁ Г± ГЄГ ГЄГ®ГЈГ® ГЎГ®ГЄГ  Г±ГІГ®ГЁГ¬
     if isCharInAnyCar(PLAYER_PED) then
         wpSide = getDriverOfCar(car) == PLAYER_PED and 'd' or 'p'
     else
@@ -916,7 +916,7 @@ function tickCarLock()
         current = ok and id or nil
     end
     if current == carLock.id then
-        -- вышел и снова сел в свою: лок больше не нужен
+        -- ГўГ»ГёГҐГ« ГЁ Г±Г­Г®ГўГ  Г±ГҐГ« Гў Г±ГўГ®Гѕ: Г«Г®ГЄ ГЎГ®Г«ГјГёГҐ Г­ГҐ Г­ГіГ¦ГҐГ­
         if carLock.wasOut then carLockOff() end
         return
     end
@@ -933,7 +933,7 @@ function tickCarLock()
     end
 end
 
--- страховка: если игра все же начала посадку в чужую машину
+-- Г±ГІГ°Г ГµГ®ГўГЄГ : ГҐГ±Г«ГЁ ГЁГЈГ°Г  ГўГ±ГҐ Г¦ГҐ Г­Г Г·Г Г«Г  ГЇГ®Г±Г Г¤ГЄГі Гў Г·ГіГ¦ГіГѕ Г¬Г ГёГЁГ­Гі
 function ev.onSendEnterVehicle(vehicleId, passenger)
     if carLock.id and vehicleId ~= carLock.id then
         lua_thread.create(function()
@@ -996,7 +996,7 @@ function updateWp()
             return
         end
         wpState.wasOut = true
-        -- первый кадр пешком после выхода: запоминаем место
+        -- ГЇГҐГ°ГўГ»Г© ГЄГ Г¤Г° ГЇГҐГёГЄГ®Г¬ ГЇГ®Г±Г«ГҐ ГўГ»ГµГ®Г¤Г : Г§Г ГЇГ®Г¬ГЁГ­Г ГҐГ¬ Г¬ГҐГ±ГІГ®
         local car = not wpExit and not isCharInAnyCar(PLAYER_PED) and wpCarHandle()
         if car and useExitPoint(car) then
             local x, y = playerOffset(car)
@@ -1005,7 +1005,7 @@ function updateWp()
     end
     updateDoorWp()
 
-    -- метка пропадает, когда отошел от нее дальше 10 м и вернулся
+    -- Г¬ГҐГІГЄГ  ГЇГ°Г®ГЇГ Г¤Г ГҐГІ, ГЄГ®ГЈГ¤Г  Г®ГІГ®ГёГҐГ« Г®ГІ Г­ГҐГҐ Г¤Г Г«ГјГёГҐ 10 Г¬ ГЁ ГўГҐГ°Г­ГіГ«Г±Гї
     local d2 = math.sqrt((px - wpX)^2 + (py - wpY)^2)
     if d2 > 10.0 then
         wpState.left = true
@@ -1041,7 +1041,7 @@ function updateWp()
 
     if WP.showDistance then
         wpState.font = wpState.font or renderCreateFont('Arial', 14, 13)
-        local text = string.format('%.0f м', distance)
+        local text = string.format('%.0f Г¬', distance)
         local len = renderGetFontDrawTextLength(wpState.font, text)
         local hgt = renderGetFontDrawHeight(wpState.font)
         renderFontDrawText(wpState.font, text, sx - len / 2, sy - hgt / 2, 0xFFFFFFFF)
@@ -1107,10 +1107,10 @@ function setWorldTime(hour)
 		raknetBitStreamWriteInt8(bs, hour)
 		raknetEmulRpcReceiveBitStream(94, bs)
 		raknetDeleteBitStream(bs)
-        msg("Время изменено на: "..goodcolor..""..hour.."", "bad")
+        msg("Г‚Г°ГҐГ¬Гї ГЁГ§Г¬ГҐГ­ГҐГ­Г® Г­Г : "..goodcolor..""..hour.."", "bad")
 		return nil
 	end
-	msg("Используйте: "..goodcolor.."/"..config.additional.stc.."{ffffff} [0 - 23]", "bad")
+	msg("Г€Г±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ: "..goodcolor.."/"..config.additional.stc.."{ffffff} [0 - 23]", "bad")
 end
 
 function checkCarParts(model)
@@ -1144,10 +1144,10 @@ function setWorldWeather(id)
 		raknetBitStreamWriteInt8(bs, id)
 		raknetEmulRpcReceiveBitStream(152, bs)
 		raknetDeleteBitStream(bs)
-        msg("Погода изменена на: "..goodcolor..""..id.."", "bad")
+        msg("ГЏГ®ГЈГ®Г¤Г  ГЁГ§Г¬ГҐГ­ГҐГ­Г  Г­Г : "..goodcolor..""..id.."", "bad")
 		return nil
 	end
-	msg("Используйте: "..goodcolor.."/"..config.additional.swc.."{ffffff} [0 - 45]", "bad")
+	msg("Г€Г±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ: "..goodcolor.."/"..config.additional.swc.."{ffffff} [0 - 45]", "bad")
 end
 
 function getSelfName()
@@ -1179,13 +1179,13 @@ function setFogDistance(arg)
     local dist = arg:match("(%d+)")
     dist = tonumber(dist)
     if type(dist) ~= 'number' or dist > 3600 or dist < 0 then
-        msg('Используйте: '..goodcolor..'/'..config.additional.fdc..' [0-3600]', "bad")
+        msg('Г€Г±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ: '..goodcolor..'/'..config.additional.fdc..' [0-3600]', "bad")
     else
         config.additional.dist = dist
         if not isLauncherActive then
             memory.setfloat(12044272, config.additional.dist, false)
             inicfg.save(config, "zoopark")
-            msg('Установлена дальность прорисовки: '..badcolor..''..config.additional.dist, "good")
+            msg('Г“Г±ГІГ Г­Г®ГўГ«ГҐГ­Г  Г¤Г Г«ГјГ­Г®Г±ГІГј ГЇГ°Г®Г°ГЁГ±Г®ГўГЄГЁ: '..badcolor..''..config.additional.dist, "good")
         end
     end
 end
@@ -1277,7 +1277,7 @@ end
 function loadResTexture(name)
     local path = resPath(name)
     if not doesFileExist(path) then
-        sampfuncsLog('[zoopark] Не найден файл: ' .. path)
+        sampfuncsLog('[zoopark] ГЌГҐ Г­Г Г©Г¤ГҐГ­ ГґГ Г©Г«: ' .. path)
         return nil
     end
     return renderLoadTextureFromFile(path)
@@ -1312,8 +1312,8 @@ pcall(ffi.cdef, 'unsigned long GetWindowThreadProcessId(void* hWnd, unsigned lon
 pcall(ffi.cdef, 'unsigned long GetCurrentProcessId(void);')
 
 local para = {
-    TITLE = 'Меню транспорта',
-    KEY = 'парашютом',
+    TITLE = 'ГЊГҐГ­Гѕ ГІГ°Г Г­Г±ГЇГ®Г°ГІГ ',
+    KEY = 'ГЇГ Г°Г ГёГѕГІГ®Г¬',
     arrived = false,
     fireOnArrive = false,
     pendingId = nil,
@@ -1521,8 +1521,8 @@ function initHotkeys()
             if sampProcessChatInput then sampProcessChatInput(command) else sampSendChat(command) end
         end
     end)
-    hotkey.Text.NoKey = u8'Пусто'
-    hotkey.Text.WaitForKey = u8'Ждем клавишу...'
+    hotkey.Text.NoKey = u8'ГЏГіГ±ГІГ®'
+    hotkey.Text.WaitForKey = u8'Г†Г¤ГҐГ¬ ГЄГ«Г ГўГЁГёГі...'
 end
 
 function unregisterHotkeys()
@@ -1565,7 +1565,7 @@ function capFilterActive()
     if not sampIsDialogActive() then return false end
     local ok, caption = pcall(sampGetDialogCaption)
     if not ok or type(caption) ~= 'string' then return false end
-    return caption:find('Проверка на робота', 1, true) ~= nil
+    return caption:find('ГЏГ°Г®ГўГҐГ°ГЄГ  Г­Г  Г°Г®ГЎГ®ГІГ ', 1, true) ~= nil
 end
 
 function isPlayerActive()
@@ -1611,11 +1611,11 @@ function tickFastmap()
             fastmapEdit = false
             showCursor(false)
             inicfg.save(config, "zoopark")
-            msg("Положение и размер карты сохранены", "good")
+            msg("ГЏГ®Г«Г®Г¦ГҐГ­ГЁГҐ ГЁ Г°Г Г§Г¬ГҐГ° ГЄГ Г°ГІГ» Г±Г®ГµГ°Г Г­ГҐГ­Г»", "good")
         elseif isKeyJustPressed(vkeys.VK_ESCAPE) then
             fastmapEdit = false
             showCursor(false)
-            msg("Изменение карты отменено", "bad")
+            msg("Г€Г§Г¬ГҐГ­ГҐГ­ГЁГҐ ГЄГ Г°ГІГ» Г®ГІГ¬ГҐГ­ГҐГ­Г®", "bad")
         end
         return
     end
@@ -1646,7 +1646,7 @@ function tickServerTime()
         if isKeyJustPressed(vkeys.VK_LBUTTON) or isKeyJustPressed(vkeys.VK_RBUTTON) then
             config.additional.timeX, config.additional.timeY = cX, cY
             changePos = false
-            msg("Расположение времени сохранено", "good")
+            msg("ГђГ Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ ГўГ°ГҐГ¬ГҐГ­ГЁ Г±Г®ГµГ°Г Г­ГҐГ­Г®", "good")
             showCursor(false)
         end
     else
@@ -1679,11 +1679,11 @@ function tickAnotherTime()
             config.additional.anotherX, config.additional.anotherY = cX, cY
             changeAnotherPos = false
             inicfg.save(config, "zoopark")
-            msg("Расположение серверного времени сохранено", "good")
+            msg("ГђГ Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ Г±ГҐГ°ГўГҐГ°Г­Г®ГЈГ® ГўГ°ГҐГ¬ГҐГ­ГЁ Г±Г®ГµГ°Г Г­ГҐГ­Г®", "good")
             showCursor(false)
         elseif isKeyJustPressed(vkeys.VK_ESCAPE) then
             changeAnotherPos = false
-            msg("Изменение расположения отменено", "bad")
+            msg("Г€Г§Г¬ГҐГ­ГҐГ­ГЁГҐ Г°Г Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГї Г®ГІГ¬ГҐГ­ГҐГ­Г®", "bad")
             showCursor(false)
         end
     else
@@ -1702,12 +1702,12 @@ function tickPlusChat()
     if plusChatChangePos then
         showCursor(true)
         x, y = getCursorPos()
-        if #messages == 0 then messages = {{0xFFFFFF, 'Здесь будет плюс-чат', os.time()}} end
+        if #messages == 0 then messages = {{0xFFFFFF, 'Г‡Г¤ГҐГ±Гј ГЎГіГ¤ГҐГІ ГЇГ«ГѕГ±-Г·Г ГІ', os.time()}} end
         if isKeyJustPressed(vkeys.VK_LBUTTON) then
             config.pluschat.x, config.pluschat.y = x, y
             plusChatChangePos = false
             inicfg.save(config, "zoopark")
-            msg("Расположение плюс-чата сохранено", "good")
+            msg("ГђГ Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ ГЇГ«ГѕГ±-Г·Г ГІГ  Г±Г®ГµГ°Г Г­ГҐГ­Г®", "good")
             showCursor(false)
         end
     end
@@ -1734,7 +1734,7 @@ function tickCaptcha()
             if config.main.newtimer then
                 printStyledString('~g~' .. time2 .. ' sec!', 1000, 7)
             else
-                msg(string.format('{ffffff}Верный код! [%.3f]', time2), "good")
+                msg(string.format('{ffffff}Г‚ГҐГ°Г­Г»Г© ГЄГ®Г¤! [%.3f]', time2), "good")
             end
             if os.clock() - captime < config.captcha.record or config.captcha.record == 0 then
                 config.captcha.record = floorStep(os.clock() - captime, 0.001)
@@ -1744,7 +1744,7 @@ function tickCaptcha()
             if config.main.newtimer then
                 printStyledString('~r~' .. time2 .. ' sec!', 1000, 7)
             else
-                msg(string.format('{ffffff}Неверный код! [%.3f] (' .. captcha .. '|' .. input .. ')', time2), "bad")
+                msg(string.format('{ffffff}ГЌГҐГўГҐГ°Г­Г»Г© ГЄГ®Г¤! [%.3f] (' .. captcha .. '|' .. input .. ')', time2), "bad")
             end
         end
     end
@@ -1762,9 +1762,9 @@ function tickCaptchaTest()
     end
     if button == 1 then
         if input == captcha then
-            msg(string.format('{ffffff}Тест: верный код! [%.3f]', elapsed), "good")
+            msg(string.format('{ffffff}Г’ГҐГ±ГІ: ГўГҐГ°Г­Г»Г© ГЄГ®Г¤! [%.3f]', elapsed), "good")
         else
-            msg(string.format('{ffffff}Тест: неверный код! [%.3f] (' .. captcha .. '|' .. input .. ')', elapsed), "bad")
+            msg(string.format('{ffffff}Г’ГҐГ±ГІ: Г­ГҐГўГҐГ°Г­Г»Г© ГЄГ®Г¤! [%.3f] (' .. captcha .. '|' .. input .. ')', elapsed), "bad")
         end
     end
     testButt, testInput = 0, ''
@@ -1947,21 +1947,21 @@ end
 
 local function taxDur(h)
     if h >= 24 then
-        return string.format('%d д %d ч (%d ч)', math.floor(h / 24), h % 24, h)
+        return string.format('%d Г¤ %d Г· (%d Г·)', math.floor(h / 24), h % 24, h)
     end
-    return string.format('%d ч', h)
+    return string.format('%d Г·', h)
 end
 
 function drawTaxTab()
     if not taxSrv then taxSrv = taxDetectServer() or 1 end
 
     imgui.SetCursorPosX(5)
-    imgui.Text(u8'Калькулятор налога')
+    imgui.Text(u8'ГЉГ Г«ГјГЄГіГ«ГїГІГ®Г° Г­Г Г«Г®ГЈГ ')
     imgui.Separator()
     imgui.Dummy(imgui.ImVec2(0, 3))
 
     imgui.SetCursorPosX(5)
-    imgui.Text(u8'Сервер:')
+    imgui.Text(u8'Г‘ГҐГ°ГўГҐГ°:')
     imgui.SameLine()
     imgui.PushItemWidth(150)
     if imgui.BeginCombo('##taxsrv', taxServers[taxSrv].name) then
@@ -1972,17 +1972,17 @@ function drawTaxTab()
     end
     imgui.PopItemWidth()
     imgui.SameLine()
-    if imgui.Button(u8'Авто##taxauto') then taxSrv = taxDetectServer() or taxSrv end
+    if imgui.Button(u8'ГЂГўГІГ®##taxauto') then taxSrv = taxDetectServer() or taxSrv end
 
     imgui.SetCursorPosX(5)
-    if imgui.RadioButtonBool(u8'Дом##taxprop', taxProp == 1) then taxProp = 1 end
+    if imgui.RadioButtonBool(u8'Г„Г®Г¬##taxprop', taxProp == 1) then taxProp = 1 end
     imgui.SameLine()
-    if imgui.RadioButtonBool(u8'Бизнес##taxprop', taxProp == 2) then taxProp = 2 end
+    if imgui.RadioButtonBool(u8'ГЃГЁГ§Г­ГҐГ±##taxprop', taxProp == 2) then taxProp = 2 end
 
     imgui.SetCursorPosX(5)
-    if imgui.RadioButtonBool(u8'Со страховкой##taxins', taxIns) then taxIns = true end
+    if imgui.RadioButtonBool(u8'Г‘Г® Г±ГІГ°Г ГµГ®ГўГЄГ®Г©##taxins', taxIns) then taxIns = true end
     imgui.SameLine()
-    if imgui.RadioButtonBool(u8'Без страховки##taxins', not taxIns) then taxIns = false end
+    if imgui.RadioButtonBool(u8'ГЃГҐГ§ Г±ГІГ°Г ГµГ®ГўГЄГЁ##taxins', not taxIns) then taxIns = false end
 
 
     imgui.Separator()
@@ -1995,29 +1995,29 @@ function drawTaxTab()
     local total = math.ceil(limit / rate - 0.000001)
     local ago   = 0
     local left  = total - ago
-    local thing = (taxProp == 1) and 'дом' or 'бизнес'
+    local thing = (taxProp == 1) and 'Г¤Г®Г¬' or 'ГЎГЁГ§Г­ГҐГ±'
 
     local nowT = os.date('*t')
     nowT.min, nowT.sec = 0, 0
     local hourStart = os.time(nowT)
 
     imgui.SetCursorPosX(5)
-    imgui.Text(u8(string.format('Налог: %s $/ч, лимит %s $', taxFmt(rate), taxFmt(limit))))
+    imgui.Text(u8(string.format('ГЌГ Г«Г®ГЈ: %s $/Г·, Г«ГЁГ¬ГЁГІ %s $', taxFmt(rate), taxFmt(limit))))
     imgui.Dummy(imgui.ImVec2(0, 3))
 
     imgui.SetCursorPosX(5)
     if left >= 1 then
         local ts = hourStart + left * 3600
-        imgui.TextColored(imgui.ImVec4(0.10, 0.55, 0.30, 1), u8(string.format('Значит %s упадёт через %s', thing, taxDur(left))))
+        imgui.TextColored(imgui.ImVec4(0.10, 0.55, 0.30, 1), u8(string.format('Г‡Г­Г Г·ГЁГІ %s ГіГЇГ Г¤ВёГІ Г·ГҐГ°ГҐГ§ %s', thing, taxDur(left))))
         imgui.SetCursorPosX(5)
-        imgui.Text(u8(os.date('Дата: %d.%m.%Y, время: %H:%M', ts)))
+        imgui.Text(u8(os.date('Г„Г ГІГ : %d.%m.%Y, ГўГ°ГҐГ¬Гї: %H:%M', ts)))
     else
         local ts = hourStart + left * 3600
-        local txt = 'Уже должен был слететь'
-        if left < 0 then txt = txt .. ' ' .. taxDur(-left) .. ' назад' end
+        local txt = 'Г“Г¦ГҐ Г¤Г®Г«Г¦ГҐГ­ ГЎГ»Г« Г±Г«ГҐГІГҐГІГј'
+        if left < 0 then txt = txt .. ' ' .. taxDur(-left) .. ' Г­Г Г§Г Г¤' end
         imgui.TextColored(imgui.ImVec4(0.80, 0.20, 0.25, 1), u8(txt))
         imgui.SetCursorPosX(5)
-        imgui.Text(u8(os.date('Это было: %d.%m.%Y, %H:%M', ts)))
+        imgui.Text(u8(os.date('ГќГІГ® ГЎГ»Г«Г®: %d.%m.%Y, %H:%M', ts)))
     end
 end
 
@@ -2041,11 +2041,11 @@ local newFrame = imgui.OnFrame(
             imgui.Separator()
             imgui.Dummy(imgui.ImVec2(0, 15))
 
-            tabButton(u8'  Работа с капчей',       1, 180)
-            tabButton(u8'  Визуальные скрипты', 2, 180)
-            tabButton(u8'  Помощь в ловле',        3, 180)
-            tabButton(u8'  Налоги',                   5, 180)
-            tabButton(u8'  Настройки',                4, 180)
+            tabButton(u8'  ГђГ ГЎГ®ГІГ  Г± ГЄГ ГЇГ·ГҐГ©',       1, 180)
+            tabButton(u8'  Г‚ГЁГ§ГіГ Г«ГјГ­Г»ГҐ Г±ГЄГ°ГЁГЇГІГ»', 2, 180)
+            tabButton(u8'  ГЏГ®Г¬Г®Г№Гј Гў Г«Г®ГўГ«ГҐ',        3, 180)
+            tabButton(u8'  ГЌГ Г«Г®ГЈГЁ',                   5, 180)
+            tabButton(u8'  ГЌГ Г±ГІГ°Г®Г©ГЄГЁ',                4, 180)
 
             imgui.SetCursorPosY(imgui.GetWindowHeight() - 56)
             imgui.Separator()
@@ -2060,7 +2060,7 @@ local newFrame = imgui.OnFrame(
 
             imgui.SetCursorPos(imgui.ImVec2(43, imgui.GetWindowHeight() - 26))
             imgui.PushFont(font_small)
-            imgui.Text(u8(server_city .. ' · ' .. date_str))
+            imgui.Text(u8(server_city .. ' В· ' .. date_str))
             imgui.PopFont()
 
         imgui.EndChild()
@@ -2086,11 +2086,11 @@ local newFrame = imgui.OnFrame(
                 SEP_FISRT_COLUMN = 200
                 imgui.Separator()
                 imgui.Dummy(imgui.ImVec2(0, 5))
-                switchButton('Таймер ввода капчи', config.main, 'timer')
-                if not isLauncherActive then switchButton('Таймер на экране', config.main, 'newtimer') end
-                switchButton('Время ввода в строке покупки', config.main, 'jt')
+                switchButton('Г’Г Г©Г¬ГҐГ° ГўГўГ®Г¤Г  ГЄГ ГЇГ·ГЁ', config.main, 'timer')
+                if not isLauncherActive then switchButton('Г’Г Г©Г¬ГҐГ° Г­Г  ГЅГЄГ°Г Г­ГҐ', config.main, 'newtimer') end
+                switchButton('Г‚Г°ГҐГ¬Гї ГўГўГ®Г¤Г  Гў Г±ГІГ°Г®ГЄГҐ ГЇГ®ГЄГіГЇГЄГЁ', config.main, 'jt')
                 tabSeparator(true)
-                switchButton('Центрирование капчи', config.main, 'kapcheb')
+                switchButton('Г–ГҐГ­ГІГ°ГЁГ°Г®ГўГ Г­ГЁГҐ ГЄГ ГЇГ·ГЁ', config.main, 'kapcheb')
                 if config.main.kapcheb then
                     SEP_FISRT_COLUMN = SEP_FISRT_COLUMN + 30
                     imgui.PushItemWidth(100)
@@ -2106,8 +2106,8 @@ local newFrame = imgui.OnFrame(
                     end
                     imgui.PopItemWidth()
                 end
-                ia.Hint('##kapcheb', u8'При появлении капчи, она будет выставляться точно по центру', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                switchButton('Тренировка капчи', config.additional, 'captrain')
+                ia.Hint('##kapcheb', u8'ГЏГ°ГЁ ГЇГ®ГїГўГ«ГҐГ­ГЁГЁ ГЄГ ГЇГ·ГЁ, Г®Г­Г  ГЎГіГ¤ГҐГІ ГўГ»Г±ГІГ ГўГ«ГїГІГјГ±Гї ГІГ®Г·Г­Г® ГЇГ® Г¶ГҐГ­ГІГ°Гі', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                switchButton('Г’Г°ГҐГ­ГЁГ°Г®ГўГЄГ  ГЄГ ГЇГ·ГЁ', config.additional, 'captrain')
                 if config.additional.captrain then
                     imgui.SameLine()
                     if imgui.Button(faicons('gear')) then captchaSettings = true end
@@ -2117,25 +2117,25 @@ local newFrame = imgui.OnFrame(
                 SEP_SECOND_COLUMN = 190
                 imgui.Separator()
                 imgui.Dummy(imgui.ImVec2(0, 5))
-                switchButton('Анти баттл-пас', config.additional, 'antibattlepass')
-                ia.Hint('##antibp', u8'Не открывает баттл-пас при нажатии на B', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                switchButton('Анти /wbook', config.additional, 'antiwbook')
-                ia.Hint('##antiwb', u8'Не открывает меню организации при нажатии на M, команда всё ещё работает', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                switchButton('Плюс-чат', config.pluschat, 'pluschat')
-                ia.Hint('##pluschat', u8'При активации, строка о том, что пришел пейдей выводится на экран', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                switchButton('ГЂГ­ГІГЁ ГЎГ ГІГІГ«-ГЇГ Г±', config.additional, 'antibattlepass')
+                ia.Hint('##antibp', u8'ГЌГҐ Г®ГІГЄГ°Г»ГўГ ГҐГІ ГЎГ ГІГІГ«-ГЇГ Г± ГЇГ°ГЁ Г­Г Г¦Г ГІГЁГЁ Г­Г  B', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                switchButton('ГЂГ­ГІГЁ /wbook', config.additional, 'antiwbook')
+                ia.Hint('##antiwb', u8'ГЌГҐ Г®ГІГЄГ°Г»ГўГ ГҐГІ Г¬ГҐГ­Гѕ Г®Г°ГЈГ Г­ГЁГ§Г Г¶ГЁГЁ ГЇГ°ГЁ Г­Г Г¦Г ГІГЁГЁ Г­Г  M, ГЄГ®Г¬Г Г­Г¤Г  ГўГ±Вё ГҐГ№Вё Г°Г ГЎГ®ГІГ ГҐГІ', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                switchButton('ГЏГ«ГѕГ±-Г·Г ГІ', config.pluschat, 'pluschat')
+                ia.Hint('##pluschat', u8'ГЏГ°ГЁ Г ГЄГІГЁГўГ Г¶ГЁГЁ, Г±ГІГ°Г®ГЄГ  Г® ГІГ®Г¬, Г·ГІГ® ГЇГ°ГЁГёГҐГ« ГЇГҐГ©Г¤ГҐГ© ГўГ»ГўГ®Г¤ГЁГІГ±Гї Г­Г  ГЅГЄГ°Г Г­', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                 if config.pluschat.pluschat then
                     imgui.SameLine()
                     if imgui.Button(faicons('gear') .. '##pluschatgear') then plusChatSettings = true end
                 end
                 SEP_SECOND_COLUMN = SEP_SECOND_COLUMN + 30
                 switchButton('Server time', config.additional, 'anothertime')
-                ia.Hint('##servertime', u8'Второе время на экране со своим шрифтом, цветом и позицией', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                ia.Hint('##servertime', u8'Г‚ГІГ®Г°Г®ГҐ ГўГ°ГҐГ¬Гї Г­Г  ГЅГЄГ°Г Г­ГҐ Г±Г® Г±ГўГ®ГЁГ¬ ГёГ°ГЁГґГІГ®Г¬, Г¶ГўГҐГІГ®Г¬ ГЁ ГЇГ®Г§ГЁГ¶ГЁГҐГ©', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                 if config.additional.anothertime then
                     imgui.SameLine()
                     if imgui.Button(faicons('gears')) then anotherSettings = true end
                 end
                 switchButton('Fams', config.additional, 'fams')
-                ia.Hint('##fams', u8'Настройки семейного транспорта', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                ia.Hint('##fams', u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г±ГҐГ¬ГҐГ©Г­Г®ГЈГ® ГІГ°Г Г­Г±ГЇГ®Г°ГІГ ', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                 if config.additional.fams then
                     imgui.SameLine()
                     if imgui.Button(faicons('gear') .. '##famsgear') then famSettings = true end
@@ -2145,17 +2145,17 @@ local newFrame = imgui.OnFrame(
                 SEP_THIRD_COLUMN = 332
                 imgui.Separator()
                 imgui.Dummy(imgui.ImVec2(0, 5))
-                switchButton('Спиливание передний дверей', config.additional, 'popcardoors') 
-                ia.Hint('##kpkgobombmyhouse', u8'При активации, у транспорта в который вы сядете спилятся двери', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                switchButton('Авто-выкидывание из транспорта', config.additional, 'carejector')
-                ia.Hint('##autoejector', u8'При активации, будет выкидывать всех, кто сел в машину', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                switchButton('Г‘ГЇГЁГ«ГЁГўГ Г­ГЁГҐ ГЇГҐГ°ГҐГ¤Г­ГЁГ© Г¤ГўГҐГ°ГҐГ©', config.additional, 'popcardoors') 
+                ia.Hint('##kpkgobombmyhouse', u8'ГЏГ°ГЁ Г ГЄГІГЁГўГ Г¶ГЁГЁ, Гі ГІГ°Г Г­Г±ГЇГ®Г°ГІГ  Гў ГЄГ®ГІГ®Г°Г»Г© ГўГ» Г±ГїГ¤ГҐГІГҐ Г±ГЇГЁГ«ГїГІГ±Гї Г¤ГўГҐГ°ГЁ', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                switchButton('ГЂГўГІГ®-ГўГ»ГЄГЁГ¤Г»ГўГ Г­ГЁГҐ ГЁГ§ ГІГ°Г Г­Г±ГЇГ®Г°ГІГ ', config.additional, 'carejector')
+                ia.Hint('##autoejector', u8'ГЏГ°ГЁ Г ГЄГІГЁГўГ Г¶ГЁГЁ, ГЎГіГ¤ГҐГІ ГўГ»ГЄГЁГ¤Г»ГўГ ГІГј ГўГ±ГҐГµ, ГЄГІГ® Г±ГҐГ« Гў Г¬Г ГёГЁГ­Гі', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                 if config.additional.carejector then
                     imgui.SameLine()
                     if imgui.Button(faicons('gear') .. '##ejectgear') then ejectSettings = true end
                 end
                 if not isLauncherActive then
-                        switchButton('Быстрое открытие карты', config.additional, 'quickmap')
-                        ia.Hint('##quickmap', u8'При зажатии заданной клавиши, у вас откроется мапа', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                        switchButton('ГЃГ»Г±ГІГ°Г®ГҐ Г®ГІГЄГ°Г»ГІГЁГҐ ГЄГ Г°ГІГ»', config.additional, 'quickmap')
+                        ia.Hint('##quickmap', u8'ГЏГ°ГЁ Г§Г Г¦Г ГІГЁГЁ Г§Г Г¤Г Г­Г­Г®Г© ГЄГ«Г ГўГЁГёГЁ, Гі ГўГ Г± Г®ГІГЄГ°Г®ГҐГІГ±Гї Г¬Г ГЇГ ', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                         if config.additional.quickmap then
                             imgui.SameLine()
                             if quickmapbuff:ShowHotKey() then 
@@ -2164,8 +2164,8 @@ local newFrame = imgui.OnFrame(
                             end
                         end
                 end
-                    switchButton('Фаст-мап', config.additional, 'fastmap')
-                    ia.Hint('##fastmap', u8'При активации, при зажатии назначенной клавиши будет рендерится карта', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                    switchButton('Г”Г Г±ГІ-Г¬Г ГЇ', config.additional, 'fastmap')
+                    ia.Hint('##fastmap', u8'ГЏГ°ГЁ Г ГЄГІГЁГўГ Г¶ГЁГЁ, ГЇГ°ГЁ Г§Г Г¦Г ГІГЁГЁ Г­Г Г§Г­Г Г·ГҐГ­Г­Г®Г© ГЄГ«Г ГўГЁГёГЁ ГЎГіГ¤ГҐГІ Г°ГҐГ­Г¤ГҐГ°ГЁГІГ±Гї ГЄГ Г°ГІГ ', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                     if config.additional.fastmap then
                         imgui.SameLine()
                         if fastmapbuff:ShowHotKey() then 
@@ -2175,8 +2175,8 @@ local newFrame = imgui.OnFrame(
                         imgui.SameLine()
                         if imgui.Button(faicons('gear') .. '##fastmapgear') then fastmapSettings = true end
                     end
-                    switchButton('Трейсер до метки', config.additional, 'wpline')
-                    ia.Hint('##wplinehaha', u8'Бинд ставит метку на вашу позицию, повторное нажатие убирает её', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                    switchButton('Г’Г°ГҐГ©Г±ГҐГ° Г¤Г® Г¬ГҐГІГЄГЁ', config.additional, 'wpline')
+                    ia.Hint('##wplinehaha', u8'ГЃГЁГ­Г¤ Г±ГІГ ГўГЁГІ Г¬ГҐГІГЄГі Г­Г  ГўГ ГёГі ГЇГ®Г§ГЁГ¶ГЁГѕ, ГЇГ®ГўГІГ®Г°Г­Г®ГҐ Г­Г Г¦Г ГІГЁГҐ ГіГЎГЁГ°Г ГҐГІ ГҐВё', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                     if config.additional.wpline then
                         imgui.SameLine()
                         if wplinebuff:ShowHotKey() then 
@@ -2187,7 +2187,7 @@ local newFrame = imgui.OnFrame(
                         if imgui.Button(faicons('gear') .. '##wpgear') then wpSettings = true end
                     end
                 tabSeparator(true)
-                switchButton('Хот-кей на домкрат', config.additional, 'domkrat')
+                switchButton('Г•Г®ГІ-ГЄГҐГ© Г­Г  Г¤Г®Г¬ГЄГ°Г ГІ', config.additional, 'domkrat')
                 if config.additional.domkrat then
                     imgui.SameLine()
                     if domkratbuff:ShowHotKey() then 
@@ -2195,7 +2195,7 @@ local newFrame = imgui.OnFrame(
                         inicfg.save(config, "zoopark")
                     end
                 end
-                switchButton('Хот-кей на адреналин', config.additional, 'adrenaline')
+                switchButton('Г•Г®ГІ-ГЄГҐГ© Г­Г  Г Г¤Г°ГҐГ­Г Г«ГЁГ­', config.additional, 'adrenaline')
                 if config.additional.adrenaline then
                     imgui.SameLine()
                     if adrenalinebuff:ShowHotKey() then 
@@ -2203,7 +2203,7 @@ local newFrame = imgui.OnFrame(
                         inicfg.save(config, "zoopark")
                     end
                 end
-                switchButton('Хот-кей на лимит', config.additional, 'limit')
+                switchButton('Г•Г®ГІ-ГЄГҐГ© Г­Г  Г«ГЁГ¬ГЁГІ', config.additional, 'limit')
                 if config.additional.limit then
                     imgui.SameLine()
                     if limitbuff:ShowHotKey() then 
@@ -2211,7 +2211,7 @@ local newFrame = imgui.OnFrame(
                         inicfg.save(config, "zoopark")
                     end
                 end
-                switchButton('Хот-кей на спорт-режим', config.additional, 'sport')
+                switchButton('Г•Г®ГІ-ГЄГҐГ© Г­Г  Г±ГЇГ®Г°ГІ-Г°ГҐГ¦ГЁГ¬', config.additional, 'sport')
                 if config.additional.sport then
                     imgui.SameLine()
                     if sportbuff:ShowHotKey() then 
@@ -2219,7 +2219,7 @@ local newFrame = imgui.OnFrame(
                         inicfg.save(config, "zoopark")
                     end
                 end
-                switchButton('Хот-кей на сбив анимации', config.additional, 'sbiv')
+                switchButton('Г•Г®ГІ-ГЄГҐГ© Г­Г  Г±ГЎГЁГў Г Г­ГЁГ¬Г Г¶ГЁГЁ', config.additional, 'sbiv')
                 if config.additional.sbiv then
                     imgui.SameLine()
                     if sbivbuff:ShowHotKey() then 
@@ -2227,7 +2227,7 @@ local newFrame = imgui.OnFrame(
                         inicfg.save(config, "zoopark")
                     end
                 end
-                switchButton('Хот-кей на парашут', config.additional, 'para')
+                switchButton('Г•Г®ГІ-ГЄГҐГ© Г­Г  ГЇГ Г°Г ГёГіГІ', config.additional, 'para')
                 if config.additional.para then
                     imgui.SameLine()
                     if para.hk:ShowHotKey() then 
@@ -2239,27 +2239,27 @@ local newFrame = imgui.OnFrame(
             elseif active_tab == 4 then
                 SEP_LAST_COLUMN = 290
                 imgui.SetCursorPosX(5)
-                imgui.Text(u8"фактура трахнута трапой")
+                imgui.Text(u8"ГґГ ГЄГІГіГ°Г  ГІГ°Г ГµГ­ГіГІГ  ГІГ°Г ГЇГ®Г©")
                 if imgui.IsItemHovered() and imgui.IsMouseDoubleClicked(0) then capFilterSettings = true end
                 imgui.Dummy(imgui.ImVec2(0, 2))
                 imgui.Separator()
                 imgui.Dummy(imgui.ImVec2(0, 5))
-                switchButton('Перекраска сообщений о покупке имущества', config.customization, 'recolor')
+                switchButton('ГЏГҐГ°ГҐГЄГ°Г Г±ГЄГ  Г±Г®Г®ГЎГ№ГҐГ­ГЁГ© Г® ГЇГ®ГЄГіГЇГЄГҐ ГЁГ¬ГіГ№ГҐГ±ГІГўГ ', config.customization, 'recolor')
                 imgui.Dummy(imgui.ImVec2(0, 2))
-                if imgui.Button(faicons('arrows_rotate') .. u8'  Проверить обновления') then
+                if imgui.Button(faicons('arrows_rotate') .. u8'  ГЏГ°Г®ГўГҐГ°ГЁГІГј Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГї') then
                     zpCheckUpdate()
                 end
                 tabSeparator(true)
-                imgui.Text(u8'Информация по вводу капчи:')
-                imgui.Text(u8'Всего капч введено: '..config.captcha.vcode + config.captcha.ncode)
-                imgui.Text(u8'Верных кодов: '..config.captcha.vcode)
-                imgui.Text(u8'Неверных кодов: '..config.captcha.ncode)
-                imgui.Text(u8'Рекорд ввода капчи: '..config.captcha.record)
+                imgui.Text(u8'Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї ГЇГ® ГўГўГ®Г¤Гі ГЄГ ГЇГ·ГЁ:')
+                imgui.Text(u8'Г‚Г±ГҐГЈГ® ГЄГ ГЇГ· ГўГўГҐГ¤ГҐГ­Г®: '..config.captcha.vcode + config.captcha.ncode)
+                imgui.Text(u8'Г‚ГҐГ°Г­Г»Гµ ГЄГ®Г¤Г®Гў: '..config.captcha.vcode)
+                imgui.Text(u8'ГЌГҐГўГҐГ°Г­Г»Гµ ГЄГ®Г¤Г®Гў: '..config.captcha.ncode)
+                imgui.Text(u8'ГђГҐГЄГ®Г°Г¤ ГўГўГ®Г¤Г  ГЄГ ГЇГ·ГЁ: '..config.captcha.record)
                 tabSeparator(true)
                 imgui.SetCursorPosX(5)
                 local buttonsRowY = imgui.GetCursorPosY()
                 if imgui.Button(faicons('power_off')) then thisScript():unload() end
-                ia.Hint('##offnitvar', u8'Выключить скрипт.') 
+                ia.Hint('##offnitvar', u8'Г‚Г»ГЄГ«ГѕГ·ГЁГІГј Г±ГЄГ°ГЁГЇГІ.') 
                 if imgui.Button(faicons('trash'), imgui.SameLine()) then
                     if doesFileExist(thisScript().filename)then
                         os.remove(thisScript().filename)
@@ -2269,19 +2269,19 @@ local newFrame = imgui.OnFrame(
                     end
                     thisScript():unload()
                 end
-                ia.Hint('##nenadadyadya', u8'Удалить скрипт.') 
+                ia.Hint('##nenadadyadya', u8'Г“Г¤Г Г«ГЁГІГј Г±ГЄГ°ГЁГЇГІ.') 
                 if imgui.Button(faicons('rotate'), imgui.SameLine()) then thisScript():reload() end
-                ia.Hint('rebut', u8'Перезагрузить скрипт.') 
-                if imgui.Button(faicons('floppy_disk'), imgui.SameLine()) then msg("Настройки успешно сохранены", "good") inicfg.save(config, "zoopark")  end
-                ia.Hint('##sohrnastr', u8'Сохранить настройки.')  
+                ia.Hint('rebut', u8'ГЏГҐГ°ГҐГ§Г ГЈГ°ГіГ§ГЁГІГј Г±ГЄГ°ГЁГЇГІ.') 
+                if imgui.Button(faicons('floppy_disk'), imgui.SameLine()) then msg("ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГіГ±ГЇГҐГёГ­Г® Г±Г®ГµГ°Г Г­ГҐГ­Г»", "good") inicfg.save(config, "zoopark")  end
+                ia.Hint('##sohrnastr', u8'Г‘Г®ГµГ°Г Г­ГЁГІГј Г­Г Г±ГІГ°Г®Г©ГЄГЁ.')  
                 if imgui.Button(faicons('file_contract'), imgui.SameLine()) then 
                     if doesFileExist('moonloader\\config\\zoopark.ini') then
                         resetConfig = true
                         thisScript():reload()
                     end
-                    msg("Настройки успешно сброшены", "good")
+                    msg("ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГіГ±ГЇГҐГёГ­Г® Г±ГЎГ°Г®ГёГҐГ­Г»", "good")
                 end
-                ia.Hint('stoknastr', u8'Вернуть скрипт к стандартным настройкам.') 
+                ia.Hint('stoknastr', u8'Г‚ГҐГ°Г­ГіГІГј Г±ГЄГ°ГЁГЇГІ ГЄ Г±ГІГ Г­Г¤Г Г°ГІГ­Г»Г¬ Г­Г Г±ГІГ°Г®Г©ГЄГ Г¬.') 
                 imgui.SameLine(253)
                 imgui.SetCursorPosY(buttonsRowY)
                 if materialButton(faicons('server')..'##reconnect') then
@@ -2289,45 +2289,45 @@ local newFrame = imgui.OnFrame(
                     reconnectLoadNick(reconnectSelected)
                     reconnectSettings = true
                 end
-                ia.Hint('##reconnect', u8'Реконнект по серверам', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                ia.Hint('##reconnect', u8'ГђГҐГЄГ®Г­Г­ГҐГЄГІ ГЇГ® Г±ГҐГ°ГўГҐГ°Г Г¬', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                 imgui.SameLine(285)
                 imgui.SetCursorPosY(buttonsRowY)
                 if materialButton(faicons('gear')..'##uisettings') then
                     uiSettings = true
                 end
-                ia.Hint('##uisettings', u8'Кастомизация интерфейса', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                ia.Hint('##uisettings', u8'ГЉГ Г±ГІГ®Г¬ГЁГ§Г Г¶ГЁГї ГЁГ­ГІГҐГ°ГґГҐГ©Г±Г ', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
             elseif active_tab == 5 then
                 drawTaxTab()
             end
         imgui.EndChild()
         imgui.PopStyleColor()
         imgui.End()
-        if uiSettings then imgui.OpenPopup(u8'Кастомизация интерфейса')
-            if (imgui.BeginPopupModal(u8'Кастомизация интерфейса', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
-                imgui.Text(u8'Сообщения скрипта')
-                if imgui.Checkbox(u8'Включить все сообщения в чат', imgui.new.bool(config.messages.chat)) then config.messages.console = false config.messages.silent = false config.messages.chat = not config.messages.chat end
-                if imgui.Checkbox(u8'Вывод всех сообщения в консоль', imgui.new.bool(config.messages.console)) then config.messages.chat = false config.messages.silent = false config.messages.console = not config.messages.console end
-                if imgui.Checkbox(u8'Выключить любые сообщения от скрипта', imgui.new.bool(config.messages.silent)) then config.messages.chat = false config.messages.console = false  config.messages.silent = not config.messages.silent end
+        if uiSettings then imgui.OpenPopup(u8'ГЉГ Г±ГІГ®Г¬ГЁГ§Г Г¶ГЁГї ГЁГ­ГІГҐГ°ГґГҐГ©Г±Г ')
+            if (imgui.BeginPopupModal(u8'ГЉГ Г±ГІГ®Г¬ГЁГ§Г Г¶ГЁГї ГЁГ­ГІГҐГ°ГґГҐГ©Г±Г ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+                imgui.Text(u8'Г‘Г®Г®ГЎГ№ГҐГ­ГЁГї Г±ГЄГ°ГЁГЇГІГ ')
+                if imgui.Checkbox(u8'Г‚ГЄГ«ГѕГ·ГЁГІГј ГўГ±ГҐ Г±Г®Г®ГЎГ№ГҐГ­ГЁГї Гў Г·Г ГІ', imgui.new.bool(config.messages.chat)) then config.messages.console = false config.messages.silent = false config.messages.chat = not config.messages.chat end
+                if imgui.Checkbox(u8'Г‚Г»ГўГ®Г¤ ГўГ±ГҐГµ Г±Г®Г®ГЎГ№ГҐГ­ГЁГї Гў ГЄГ®Г­Г±Г®Г«Гј', imgui.new.bool(config.messages.console)) then config.messages.chat = false config.messages.silent = false config.messages.console = not config.messages.console end
+                if imgui.Checkbox(u8'Г‚Г»ГЄГ«ГѕГ·ГЁГІГј Г«ГѕГЎГ»ГҐ Г±Г®Г®ГЎГ№ГҐГ­ГЁГї Г®ГІ Г±ГЄГ°ГЁГЇГІГ ', imgui.new.bool(config.messages.silent)) then config.messages.chat = false config.messages.console = false  config.messages.silent = not config.messages.silent end
                 imgui.PushItemWidth(120)
-                if colorEditRgb('Успех', config.messages, 'goodcolor') then applyMessageColors() end
+                if colorEditRgb('Г“Г±ГЇГҐГµ', config.messages, 'goodcolor') then applyMessageColors() end
                 imgui.SameLine(220)
                 imgui.TextColored(argbToVec4(0xFF000000 + config.messages.goodcolor), u8('[' .. ownname .. ']:'))
                 imgui.SameLine()
-                imgui.Text(u8'Настройки успешно сохранены')
-                if colorEditRgb('Ошибка', config.messages, 'badcolor') then applyMessageColors() end
+                imgui.Text(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГіГ±ГЇГҐГёГ­Г® Г±Г®ГµГ°Г Г­ГҐГ­Г»')
+                if colorEditRgb('ГЋГёГЁГЎГЄГ ', config.messages, 'badcolor') then applyMessageColors() end
                 imgui.SameLine(220)
                 imgui.TextColored(argbToVec4(0xFF000000 + config.messages.badcolor), u8('[' .. ownname .. ']:'))
                 imgui.SameLine()
-                imgui.Text(u8'Загружен! Активация: F2')
+                imgui.Text(u8'Г‡Г ГЈГ°ГіГ¦ГҐГ­! ГЂГЄГІГЁГўГ Г¶ГЁГї: F2')
                 imgui.Separator()
-                imgui.Text(u8'Тема')
-                if colorEditRgb('Акцентный цвет', config.theme, 'accent') then
+                imgui.Text(u8'Г’ГҐГ¬Г ')
+                if colorEditRgb('ГЂГЄГ¶ГҐГ­ГІГ­Г»Г© Г¶ГўГҐГІ', config.theme, 'accent') then
                     themeFromAccent(config.theme.accent, config.theme)
                     applyTheme()
                 end
                 imgui.PopItemWidth()
-                ia.Hint('##accent', u8'Перекрашивает весь интерфейс в оттенки выбранного цвета. Ручные правки фонов, кнопок, полей и ползунков при этом сбрасываются', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                if imgui.CollapsingHeader(u8'Ручная настройка цветов') then
+                ia.Hint('##accent', u8'ГЏГҐГ°ГҐГЄГ°Г ГёГЁГўГ ГҐГІ ГўГҐГ±Гј ГЁГ­ГІГҐГ°ГґГҐГ©Г± Гў Г®ГІГІГҐГ­ГЄГЁ ГўГ»ГЎГ°Г Г­Г­Г®ГЈГ® Г¶ГўГҐГІГ . ГђГіГ·Г­Г»ГҐ ГЇГ°Г ГўГЄГЁ ГґГ®Г­Г®Гў, ГЄГ­Г®ГЇГ®ГЄ, ГЇГ®Г«ГҐГ© ГЁ ГЇГ®Г«Г§ГіГ­ГЄГ®Гў ГЇГ°ГЁ ГЅГІГ®Г¬ Г±ГЎГ°Г Г±Г»ГўГ ГѕГІГ±Гї', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                if imgui.CollapsingHeader(u8'ГђГіГ·Г­Г Гї Г­Г Г±ГІГ°Г®Г©ГЄГ  Г¶ГўГҐГІГ®Гў') then
                     imgui.BeginChild('##themecolors', imgui.ImVec2(360, 220), true)
                     for _, e in ipairs(themeColors) do
                         if colorEditArgb(e.name, config.theme, e.key) then applyTheme() end
@@ -2335,14 +2335,14 @@ local newFrame = imgui.OnFrame(
                     imgui.EndChild()
                 end
                 imgui.Separator()
-                if imgui.Button(u8'Сбросить цвета') then
+                if imgui.Button(u8'Г‘ГЎГ°Г®Г±ГЁГІГј Г¶ГўГҐГІГ ') then
                     for k, v in pairs(themeFromAccent(defaultAccent)) do config.theme[k] = v end
                     config.messages.goodcolor, config.messages.badcolor = defaultGoodColor, defaultBadColor
                     applyTheme()
                     applyMessageColors()
                 end
                 imgui.SameLine()
-                if imgui.Button(u8'Закрыть') then
+                if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                     inicfg.save(config, "zoopark")
                     imgui.CloseCurrentPopup()
                     uiSettings = false
@@ -2350,52 +2350,52 @@ local newFrame = imgui.OnFrame(
                 imgui.EndPopup()
             end
         end
-        if captchaSettings then imgui.OpenPopup(u8'Настройки тренинга капчи')
-            if (imgui.BeginPopupModal(u8'Настройки тренинга капчи', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+        if captchaSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГІГ°ГҐГ­ГЁГ­ГЈГ  ГЄГ ГЇГ·ГЁ')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГІГ°ГҐГ­ГЁГ­ГЈГ  ГЄГ ГЇГ·ГЁ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
                     imgui.Dummy(imgui.ImVec2(0, 2))
-                    imgui.Text(u8'Кнопка активации тренинга ')
+                    imgui.Text(u8'ГЉГ­Г®ГЇГЄГ  Г ГЄГІГЁГўГ Г¶ГЁГЁ ГІГ°ГҐГ­ГЁГ­ГЈГ  ')
                     imgui.SameLine()
                     if trainbuff:ShowHotKey() then 
                         config.additional.captrainkey = encodeJson(trainbuff:GetHotKey()) 
                         inicfg.save(config, "zoopark")
                     end
-                    switchButton('Рандомная задержка', config.additional, 'customizeddelay')
-                    ia.Hint('##customizeddelay', u8'Задержка после нажатия клавиши открытия капчи', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                    switchButton('Включить капчи без нуля', config.additional, 'captchazero')
-                    ia.Hint('##capzero', u8'При активации, в тренинге начнут выпадать капчи без нулей', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                    switchButton('ГђГ Г­Г¤Г®Г¬Г­Г Гї Г§Г Г¤ГҐГ°Г¦ГЄГ ', config.additional, 'customizeddelay')
+                    ia.Hint('##customizeddelay', u8'Г‡Г Г¤ГҐГ°Г¦ГЄГ  ГЇГ®Г±Г«ГҐ Г­Г Г¦Г ГІГЁГї ГЄГ«Г ГўГЁГёГЁ Г®ГІГЄГ°Г»ГІГЁГї ГЄГ ГЇГ·ГЁ', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                    switchButton('Г‚ГЄГ«ГѕГ·ГЁГІГј ГЄГ ГЇГ·ГЁ ГЎГҐГ§ Г­ГіГ«Гї', config.additional, 'captchazero')
+                    ia.Hint('##capzero', u8'ГЏГ°ГЁ Г ГЄГІГЁГўГ Г¶ГЁГЁ, Гў ГІГ°ГҐГ­ГЁГ­ГЈГҐ Г­Г Г·Г­ГіГІ ГўГ»ГЇГ Г¤Г ГІГј ГЄГ ГЇГ·ГЁ ГЎГҐГ§ Г­ГіГ«ГҐГ©', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
                     if config.additional.captchazero then
                         imgui.PushItemWidth(80)
-                        if imgui.SliderFloat(u8"Шанс выпадения нуля", zerochanceinput, 0.1, 1, '%.1f') then
+                        if imgui.SliderFloat(u8"ГГ Г­Г± ГўГ»ГЇГ Г¤ГҐГ­ГЁГї Г­ГіГ«Гї", zerochanceinput, 0.1, 1, '%.1f') then
                             config.additional.zerochance = zerochanceinput[0]
                             inicfg.save(config, "zoopark")
                         end
                         imgui.PopItemWidth()
                     end
-                    ia.Hint('##debilsadkljsajdlfsjdf', u8'1.0 - всегда ноль, 0.1 - редкое выпадение нуля', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                    if imgui.Button(u8'Закрыть') then
+                    ia.Hint('##debilsadkljsajdlfsjdf', u8'1.0 - ГўГ±ГҐГЈГ¤Г  Г­Г®Г«Гј, 0.1 - Г°ГҐГ¤ГЄГ®ГҐ ГўГ»ГЇГ Г¤ГҐГ­ГЁГҐ Г­ГіГ«Гї', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                    if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                         imgui.CloseCurrentPopup() 
                         captchaSettings = false
                     end
                 imgui.EndPopup()
             end
         end
-        if capFilterSettings then imgui.OpenPopup(u8'Фильтр ввода капчи')
-            if (imgui.BeginPopupModal(u8'Фильтр ввода капчи', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+        if capFilterSettings then imgui.OpenPopup(u8'Г”ГЁГ«ГјГІГ° ГўГўГ®Г¤Г  ГЄГ ГЇГ·ГЁ')
+            if (imgui.BeginPopupModal(u8'Г”ГЁГ«ГјГІГ° ГўГўГ®Г¤Г  ГЄГ ГЇГ·ГЁ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
                 imgui.Dummy(imgui.ImVec2(0, 2))
-                switchButton('Ограничение в 5 символов', config.additional, 'capLimit')
-                switchButton('Блокировка других символов', config.additional, 'capDigits')
+                switchButton('ГЋГЈГ°Г Г­ГЁГ·ГҐГ­ГЁГҐ Гў 5 Г±ГЁГ¬ГўГ®Г«Г®Гў', config.additional, 'capLimit')
+                switchButton('ГЃГ«Г®ГЄГЁГ°Г®ГўГЄГ  Г¤Г°ГіГЈГЁГµ Г±ГЁГ¬ГўГ®Г«Г®Гў', config.additional, 'capDigits')
                 switchButton('nobike', config.additional, 'stab')
-                switchButton('Автовыход из риелторки', config.additional, 'autoExit')
+                switchButton('ГЂГўГІГ®ГўГ»ГµГ®Г¤ ГЁГ§ Г°ГЁГҐГ«ГІГ®Г°ГЄГЁ', config.additional, 'autoExit')
                 if config.additional.autoExit then
-                    imgui.Text(u8'Радиус от двери')
+                    imgui.Text(u8'ГђГ Г¤ГЁГіГ± Г®ГІ Г¤ГўГҐГ°ГЁ')
                     imgui.PushItemWidth(200)
-                    if imgui.SliderFloat('##aeradius', autoExitRadiusbuf, 1.0, 2.0, u8'%.1f м') then
+                    if imgui.SliderFloat('##aeradius', autoExitRadiusbuf, 1.0, 2.0, u8'%.1f Г¬') then
                         config.additional.autoExitRadius = math.floor(autoExitRadiusbuf[0] * 10 + 0.5) / 10
                     end
                     imgui.PopItemWidth()
                 end
                 imgui.Dummy(imgui.ImVec2(0, 2))
-                if imgui.Button(u8'Закрыть') then
+                if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                     inicfg.save(config, "zoopark")
                     imgui.CloseCurrentPopup()
                     capFilterSettings = false
@@ -2403,9 +2403,9 @@ local newFrame = imgui.OnFrame(
                 imgui.EndPopup()
             end
         end
-        if timeSettings then imgui.OpenPopup(u8'Настройки показа времени')
-            if (imgui.BeginPopupModal(u8'Настройки показа времени', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
-                imgui.Text(u8'Шрифт')
+        if timeSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГЇГ®ГЄГ Г§Г  ГўГ°ГҐГ¬ГҐГ­ГЁ')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГЇГ®ГЄГ Г§Г  ГўГ°ГҐГ¬ГҐГ­ГЁ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+                imgui.Text(u8'ГГ°ГЁГґГІ')
                 imgui.SameLine()
                 local pf = fontPicker('ct', config.additional.timeFont, fontTimeinput)
                 if pf then
@@ -2413,7 +2413,7 @@ local newFrame = imgui.OnFrame(
                     updateTimeFont()
                     inicfg.save(config, "zoopark")
                 end
-                imgui.Text(u8'Свой шрифт')
+                imgui.Text(u8'Г‘ГўГ®Г© ГёГ°ГЁГґГІ')
                 imgui.PushItemWidth(170)
                 imgui.SameLine()
                 if imgui.InputText('##11', fontTimeinput, sizeof(fontTimeinput) - 1) then
@@ -2422,7 +2422,7 @@ local newFrame = imgui.OnFrame(
                 end
                 imgui.PopItemWidth()
 
-                imgui.Text(u8'Стиль')
+                imgui.Text(u8'Г‘ГІГЁГ«Гј')
                 imgui.PushItemWidth(90)
                 imgui.SameLine()
                 if imgui.InputInt('##12', styleTimeinput, 0, 0) then
@@ -2432,7 +2432,7 @@ local newFrame = imgui.OnFrame(
                     inicfg.save(config, "zoopark")
                 end
                 imgui.PopItemWidth()
-                imgui.Text(u8'Размер')
+                imgui.Text(u8'ГђГ Г§Г¬ГҐГ°')
                 imgui.PushItemWidth(90)
                 imgui.SameLine()
                 if imgui.InputInt('##13', sizeTimeinput, 1, 5) then
@@ -2443,33 +2443,33 @@ local newFrame = imgui.OnFrame(
                 end
                 imgui.PopItemWidth()
 
-                imgui.Text(u8'Цвет')
+                imgui.Text(u8'Г–ГўГҐГІ')
                 local hex = colorPalette('ct', ctimeColorbuf)
                 if hex then
                     config.additional.timeColor = hex
                     inicfg.save(config, "zoopark")
                 end
 
-                if toggleSwitch(u8'Показывать миллисекунды', imgui.new.bool(config.additional.showseconds)) then
+                if toggleSwitch(u8'ГЏГ®ГЄГ Г§Г»ГўГ ГІГј Г¬ГЁГ«Г«ГЁГ±ГҐГЄГіГ­Г¤Г»', imgui.new.bool(config.additional.showseconds)) then
                     config.additional.showseconds = not config.additional.showseconds
                 end
-                if imgui.Button(u8'Изменить расположение') then
+                if imgui.Button(u8'Г€Г§Г¬ГҐГ­ГЁГІГј Г°Г Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ') then
                     changePos = true
                     imgui.CloseCurrentPopup()
                     timeSettings = false
                     renderWindow[0] = false
-                    msg("Наведите время мышкой куда нужно и нажмите ЛКМ или ПКМ", "bad")
+                    msg("ГЌГ ГўГҐГ¤ГЁГІГҐ ГўГ°ГҐГ¬Гї Г¬Г»ГёГЄГ®Г© ГЄГіГ¤Г  Г­ГіГ¦Г­Г® ГЁ Г­Г Г¦Г¬ГЁГІГҐ Г‹ГЉГЊ ГЁГ«ГЁ ГЏГЉГЊ", "bad")
                 end
-                if imgui.Button(u8'Закрыть') then
+                if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                     imgui.CloseCurrentPopup()
                     timeSettings = false
                 end
                 imgui.EndPopup()
             end
         end
-        if anotherSettings then imgui.OpenPopup(u8'Настройки показа серверного времени')
-            if (imgui.BeginPopupModal(u8'Настройки показа серверного времени', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
-                imgui.Text(u8'Шрифт')
+        if anotherSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГЇГ®ГЄГ Г§Г  Г±ГҐГ°ГўГҐГ°Г­Г®ГЈГ® ГўГ°ГҐГ¬ГҐГ­ГЁ')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГЇГ®ГЄГ Г§Г  Г±ГҐГ°ГўГҐГ°Г­Г®ГЈГ® ГўГ°ГҐГ¬ГҐГ­ГЁ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+                imgui.Text(u8'ГГ°ГЁГґГІ')
                 imgui.SameLine()
                 local pf = fontPicker('an', config.additional.anotherFont, fontAnotherinput)
                 if pf then
@@ -2477,7 +2477,7 @@ local newFrame = imgui.OnFrame(
                     updateAnotherFont()
                     inicfg.save(config, "zoopark")
                 end
-                imgui.Text(u8'Свой шрифт')
+                imgui.Text(u8'Г‘ГўГ®Г© ГёГ°ГЁГґГІ')
                 imgui.PushItemWidth(170)
                 imgui.SameLine()
                 if imgui.InputText('##an_font', fontAnotherinput, sizeof(fontAnotherinput) - 1) then
@@ -2487,7 +2487,7 @@ local newFrame = imgui.OnFrame(
                 end
                 imgui.PopItemWidth()
 
-                imgui.Text(u8'Размер')
+                imgui.Text(u8'ГђГ Г§Г¬ГҐГ°')
                 imgui.PushItemWidth(90)
                 imgui.SameLine()
                 if imgui.InputInt('##an_size', sizeAnotherinput, 1, 5) then
@@ -2498,7 +2498,7 @@ local newFrame = imgui.OnFrame(
                 end
                 imgui.PopItemWidth()
 
-                imgui.Text(u8'Цвет')
+                imgui.Text(u8'Г–ГўГҐГІ')
                 local hex = colorPalette('an', anotherColorbuf)
                 if hex then
                     config.additional.servertimeColor = hex
@@ -2506,12 +2506,12 @@ local newFrame = imgui.OnFrame(
                 end
 
                 local styleChanged = false
-                if imgui.Checkbox(u8'Жирный', anotherBold) then styleChanged = true end
+                if imgui.Checkbox(u8'Г†ГЁГ°Г­Г»Г©', anotherBold) then styleChanged = true end
                 imgui.SameLine()
-                if imgui.Checkbox(u8'Курсив', anotherItalic) then styleChanged = true end
-                if imgui.Checkbox(u8'Обводка', anotherBorder) then styleChanged = true end
+                if imgui.Checkbox(u8'ГЉГіГ°Г±ГЁГў', anotherItalic) then styleChanged = true end
+                if imgui.Checkbox(u8'ГЋГЎГўГ®Г¤ГЄГ ', anotherBorder) then styleChanged = true end
                 imgui.SameLine()
-                if imgui.Checkbox(u8'Тень', anotherShadow) then styleChanged = true end
+                if imgui.Checkbox(u8'Г’ГҐГ­Гј', anotherShadow) then styleChanged = true end
                 if styleChanged then
                     config.additional.anotherStyle = (anotherBold[0] and 1 or 0) + (anotherItalic[0] and 2 or 0)
                         + (anotherBorder[0] and 4 or 0) + (anotherShadow[0] and 8 or 0)
@@ -2519,52 +2519,52 @@ local newFrame = imgui.OnFrame(
                     inicfg.save(config, "zoopark")
                 end
 
-                if toggleSwitch(u8'Показывать миллисекунды', imgui.new.bool(config.additional.anotherSeconds)) then
+                if toggleSwitch(u8'ГЏГ®ГЄГ Г§Г»ГўГ ГІГј Г¬ГЁГ«Г«ГЁГ±ГҐГЄГіГ­Г¤Г»', imgui.new.bool(config.additional.anotherSeconds)) then
                     config.additional.anotherSeconds = not config.additional.anotherSeconds
                     inicfg.save(config, "zoopark")
                 end
 
-                if imgui.Button(u8'Изменить расположение') then
+                if imgui.Button(u8'Г€Г§Г¬ГҐГ­ГЁГІГј Г°Г Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ') then
                     changeAnotherPos = true
                     imgui.CloseCurrentPopup()
                     anotherSettings = false
                     renderWindow[0] = false
-                    msg("Наведите время мышкой куда нужно и нажмите ЛКМ или ПКМ (ESC - отмена)", "bad")
+                    msg("ГЌГ ГўГҐГ¤ГЁГІГҐ ГўГ°ГҐГ¬Гї Г¬Г»ГёГЄГ®Г© ГЄГіГ¤Г  Г­ГіГ¦Г­Г® ГЁ Г­Г Г¦Г¬ГЁГІГҐ Г‹ГЉГЊ ГЁГ«ГЁ ГЏГЉГЊ (ESC - Г®ГІГ¬ГҐГ­Г )", "bad")
                 end
-                if imgui.Button(u8'Закрыть') then
+                if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                     imgui.CloseCurrentPopup()
                     anotherSettings = false
                 end
                 imgui.EndPopup()
             end
         end
-        if fastmapSettings then imgui.OpenPopup(u8'Настройки Фаст-мапа')
-            if (imgui.BeginPopupModal(u8'Настройки Фаст-мапа', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
-                imgui.Text(u8'Прозрачность')
+        if fastmapSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г”Г Г±ГІ-Г¬Г ГЇГ ')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г”Г Г±ГІ-Г¬Г ГЇГ ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+                imgui.Text(u8'ГЏГ°Г®Г§Г°Г Г·Г­Г®Г±ГІГј')
                 imgui.PushItemWidth(200)
                 if imgui.SliderInt('##fmalpha', fastmapAlphabuf, 10, 100, '%d%%') then
                     config.additional.fastmapAlpha = fastmapAlphabuf[0]
                     inicfg.save(config, "zoopark")
                 end
                 imgui.PopItemWidth()
-                if toggleSwitch(u8'Нажать вместо зажатия', imgui.new.bool(config.additional.fastmapToggle)) then
+                if toggleSwitch(u8'ГЌГ Г¦Г ГІГј ГўГ¬ГҐГ±ГІГ® Г§Г Г¦Г ГІГЁГї', imgui.new.bool(config.additional.fastmapToggle)) then
                     config.additional.fastmapToggle = not config.additional.fastmapToggle
                     fastmapShown = false
                     inicfg.save(config, "zoopark")
                 end
-                if toggleSwitch(u8'Линия до метки', imgui.new.bool(config.additional.fastmapLine)) then
+                if toggleSwitch(u8'Г‹ГЁГ­ГЁГї Г¤Г® Г¬ГҐГІГЄГЁ', imgui.new.bool(config.additional.fastmapLine)) then
                     config.additional.fastmapLine = not config.additional.fastmapLine
                     inicfg.save(config, "zoopark")
                 end
                 if config.additional.fastmapLine then
-                    imgui.Text(u8'Толщина линии')
+                    imgui.Text(u8'Г’Г®Г«Г№ГЁГ­Г  Г«ГЁГ­ГЁГЁ')
                     imgui.PushItemWidth(200)
                     if imgui.SliderInt('##fmlinewidth', fastmapLineWidthbuf, 1, 12, '%d px') then
                         config.additional.fastmapLineWidth = fastmapLineWidthbuf[0]
                         inicfg.save(config, "zoopark")
                     end
                     imgui.PopItemWidth()
-                    imgui.Text(u8'Цвет линии')
+                    imgui.Text(u8'Г–ГўГҐГІ Г«ГЁГ­ГЁГЁ')
                     imgui.SameLine()
                     if imgui.ColorEdit3('##fmlinecolor', fastmapLineColorbuf, imgui.ColorEditFlags.NoInputs) then
                         config.additional.fastmapLineColor = string.format('%02X%02X%02X',
@@ -2575,24 +2575,24 @@ local newFrame = imgui.OnFrame(
                     end
                 end
                 if true then
-                    imgui.Text(u8'Размер кольца метки')
+                    imgui.Text(u8'ГђГ Г§Г¬ГҐГ° ГЄГ®Г«ГјГ¶Г  Г¬ГҐГІГЄГЁ')
                     imgui.PushItemWidth(200)
                     if imgui.SliderInt('##fmringsize', fastmapRingSizebuf, 16, 90, '%d px') then
                         config.additional.fastmapRingSize = fastmapRingSizebuf[0]
                         inicfg.save(config, "zoopark")
                     end
-                    imgui.Text(u8'Толщина кольца метки')
+                    imgui.Text(u8'Г’Г®Г«Г№ГЁГ­Г  ГЄГ®Г«ГјГ¶Г  Г¬ГҐГІГЄГЁ')
                     if imgui.SliderInt('##fmringwidth', fastmapRingWidthbuf, 1, 8, '%d px') then
                         config.additional.fastmapRingWidth = fastmapRingWidthbuf[0]
                         inicfg.save(config, "zoopark")
                     end
-                    imgui.Text(u8'Размер точки метки')
+                    imgui.Text(u8'ГђГ Г§Г¬ГҐГ° ГІГ®Г·ГЄГЁ Г¬ГҐГІГЄГЁ')
                     if imgui.SliderInt('##fmdotsize', fastmapDotSizebuf, 2, 30, '%d px') then
                         config.additional.fastmapDotSize = fastmapDotSizebuf[0]
                         inicfg.save(config, "zoopark")
                     end
                     imgui.PopItemWidth()
-                    imgui.Text(u8'Цвет метки')
+                    imgui.Text(u8'Г–ГўГҐГІ Г¬ГҐГІГЄГЁ')
                     imgui.SameLine()
                     if imgui.ColorEdit3('##fmmarkercolor', fastmapMarkerbuf, imgui.ColorEditFlags.NoInputs) then
                         config.additional.fastmapMarkerColor = string.format('%02X%02X%02X',
@@ -2603,14 +2603,14 @@ local newFrame = imgui.OnFrame(
                     end
                 end
                 if true then
-                    imgui.Text(u8'Размер вашего маркера')
+                    imgui.Text(u8'ГђГ Г§Г¬ГҐГ° ГўГ ГёГҐГЈГ® Г¬Г Г°ГЄГҐГ°Г ')
                     imgui.PushItemWidth(200)
                     if imgui.SliderInt('##fmarrowsize', fastmapArrowSizebuf, 12, 80, '%d px') then
                         config.additional.fastmapArrowSize = fastmapArrowSizebuf[0]
                         inicfg.save(config, "zoopark")
                     end
                     imgui.PopItemWidth()
-                    imgui.Text(u8'Цвет стрелки')
+                    imgui.Text(u8'Г–ГўГҐГІ Г±ГІГ°ГҐГ«ГЄГЁ')
                     imgui.SameLine()
                     if imgui.ColorEdit3('##fmarrowcolor', fastmapArrowbuf, imgui.ColorEditFlags.NoInputs) then
                         config.additional.fastmapArrowColor = string.format('%02X%02X%02X',
@@ -2620,7 +2620,7 @@ local newFrame = imgui.OnFrame(
                         inicfg.save(config, "zoopark")
                     end
                 end
-                if imgui.Button(u8'Сбросить цвета и размеры') then
+                if imgui.Button(u8'Г‘ГЎГ°Г®Г±ГЁГІГј Г¶ГўГҐГІГ  ГЁ Г°Г Г§Г¬ГҐГ°Г»') then
                     config.additional.fastmapMarkerColor = 'E60F0F'
                     config.additional.fastmapMarkerRing = 'E60F0F'
                     config.additional.fastmapArrowColor = '1E88FF'
@@ -2633,46 +2633,46 @@ local newFrame = imgui.OnFrame(
                     fastmapDotSizebuf[0], fastmapArrowSizebuf[0] = 5, 28
                     inicfg.save(config, "zoopark")
                 end
-                if imgui.Button(u8'Изменить положение и размер') then
+                if imgui.Button(u8'Г€Г§Г¬ГҐГ­ГЁГІГј ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ ГЁ Г°Г Г§Г¬ГҐГ°') then
                     local _, _, size = getMapSize()
                     fastmapEditSize = size
                     fastmapEdit = true
                     imgui.CloseCurrentPopup()
                     fastmapSettings = false
                     renderWindow[0] = false
-                    msg("Мышкой выберите положение, колесиком размер, затем ЛКМ или ПКМ (ESC - отмена)", "bad")
+                    msg("ГЊГ»ГёГЄГ®Г© ГўГ»ГЎГҐГ°ГЁГІГҐ ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ, ГЄГ®Г«ГҐГ±ГЁГЄГ®Г¬ Г°Г Г§Г¬ГҐГ°, Г§Г ГІГҐГ¬ Г‹ГЉГЊ ГЁГ«ГЁ ГЏГЉГЊ (ESC - Г®ГІГ¬ГҐГ­Г )", "bad")
                 end
-                if imgui.Button(u8'Сбросить положение и размер') then
+                if imgui.Button(u8'Г‘ГЎГ°Г®Г±ГЁГІГј ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ ГЁ Г°Г Г§Г¬ГҐГ°') then
                     config.additional.fastmapSize = 0
                     inicfg.save(config, "zoopark")
                 end
-                if imgui.Button(u8'Закрыть') then
+                if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                     imgui.CloseCurrentPopup()
                     fastmapSettings = false
                 end
                 imgui.EndPopup()
             end
         end
-        if famSettings then imgui.OpenPopup(u8'Настройки Fams')
-            if (imgui.BeginPopupModal(u8'Настройки Fams', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
-                if toggleSwitch(u8'Отключить название фамы', imgui.new.bool(config.additional.famNameOff)) then
+        if famSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Fams')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Fams', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+                if toggleSwitch(u8'ГЋГІГЄГ«ГѕГ·ГЁГІГј Г­Г Г§ГўГ Г­ГЁГҐ ГґГ Г¬Г»', imgui.new.bool(config.additional.famNameOff)) then
                     config.additional.famNameOff = not config.additional.famNameOff
                     inicfg.save(config, "zoopark")
                 end
-                if toggleSwitch(u8'Отключить табличку фамкара', imgui.new.bool(config.additional.famDialogOff)) then
+                if toggleSwitch(u8'ГЋГІГЄГ«ГѕГ·ГЁГІГј ГІГ ГЎГ«ГЁГ·ГЄГі ГґГ Г¬ГЄГ Г°Г ', imgui.new.bool(config.additional.famDialogOff)) then
                     config.additional.famDialogOff = not config.additional.famDialogOff
                     inicfg.save(config, "zoopark")
                 end
-                if imgui.Button(u8'Закрыть') then
+                if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                     imgui.CloseCurrentPopup()
                     famSettings = false
                 end
                 imgui.EndPopup()
             end
         end
-        if plusChatSettings then imgui.OpenPopup(u8'Настройки плюс-чата')
-            if (imgui.BeginPopupModal(u8'Настройки плюс-чата', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
-                    imgui.Text(u8'Шрифт')
+        if plusChatSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГЇГ«ГѕГ±-Г·Г ГІГ ')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГЇГ«ГѕГ±-Г·Г ГІГ ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+                    imgui.Text(u8'ГГ°ГЁГґГІ')
                     imgui.PushItemWidth(170)
                     imgui.SameLine()
                     if imgui.InputText('##pcFont', fontPlusChatinput, sizeof(fontPlusChatinput) - 1) then
@@ -2681,7 +2681,7 @@ local newFrame = imgui.OnFrame(
                         inicfg.save(config, "zoopark")
                     end
                     imgui.PopItemWidth()
-                    imgui.Text(u8'Размер')
+                    imgui.Text(u8'ГђГ Г§Г¬ГҐГ°')
                     imgui.PushItemWidth(90)
                     imgui.SameLine()
                     if imgui.InputInt('##pcSize', sizePlusChatinput, 1, 0) then
@@ -2690,7 +2690,7 @@ local newFrame = imgui.OnFrame(
                         updatePlusChatFont()
                         inicfg.save(config, "zoopark")
                     end
-                    imgui.Text(u8'Строк')
+                    imgui.Text(u8'Г‘ГІГ°Г®ГЄ')
                     imgui.SameLine()
                     if imgui.InputInt('##pcLines', linesPlusChatinput, 1, 0) then
                         if linesPlusChatinput[0] < 1 then linesPlusChatinput[0] = 1 end
@@ -2706,73 +2706,73 @@ local newFrame = imgui.OnFrame(
                             inicfg.save(config, "zoopark")
                         end
                     end
-                    if toggleSwitch(u8'Показывать время сообщения', imgui.new.bool(config.pluschat.timestamp)) then
+                    if toggleSwitch(u8'ГЏГ®ГЄГ Г§Г»ГўГ ГІГј ГўГ°ГҐГ¬Гї Г±Г®Г®ГЎГ№ГҐГ­ГЁГї', imgui.new.bool(config.pluschat.timestamp)) then
                         config.pluschat.timestamp = not config.pluschat.timestamp
                         inicfg.save(config, "zoopark")
                     end
-                    if imgui.Button(u8'Изменить расположение') then
+                    if imgui.Button(u8'Г€Г§Г¬ГҐГ­ГЁГІГј Г°Г Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ') then
                         plusChatChangePos = true
                         imgui.CloseCurrentPopup()
                         plusChatSettings = false
                         renderWindow[0] = false
-                        msg("Измените расположение плюс-чата курсором мыши и нажмите ЛКМ", "bad")
+                        msg("Г€Г§Г¬ГҐГ­ГЁГІГҐ Г°Г Г±ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ ГЇГ«ГѕГ±-Г·Г ГІГ  ГЄГіГ°Г±Г®Г°Г®Г¬ Г¬Г»ГёГЁ ГЁ Г­Г Г¦Г¬ГЁГІГҐ Г‹ГЉГЊ", "bad")
                     end
                     imgui.SameLine()
-                    if imgui.Button(u8'Очистить') then
+                    if imgui.Button(u8'ГЋГ·ГЁГ±ГІГЁГІГј') then
                         renderMessages = {}
                     end
-                    if imgui.Button(u8'Закрыть') then
+                    if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                         imgui.CloseCurrentPopup()
                         plusChatSettings = false
                     end
                 imgui.EndPopup()
             end
         end
-        if wpSettings then imgui.OpenPopup(u8'Настройки трейсера до метки')
-            if (imgui.BeginPopupModal(u8'Настройки трейсера до метки', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
-                    imgui.TextDisabled(u8'Метка видна только на улице и в пределах дальности')
+        if wpSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГІГ°ГҐГ©Г±ГҐГ°Г  Г¤Г® Г¬ГҐГІГЄГЁ')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГІГ°ГҐГ©Г±ГҐГ°Г  Г¤Г® Г¬ГҐГІГЄГЁ', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+                    imgui.TextDisabled(u8'ГЊГҐГІГЄГ  ГўГЁГ¤Г­Г  ГІГ®Г«ГјГЄГ® Г­Г  ГіГ«ГЁГ¶ГҐ ГЁ Гў ГЇГ°ГҐГ¤ГҐГ«Г Гµ Г¤Г Г«ГјГ­Г®Г±ГІГЁ')
                     imgui.PushItemWidth(180)
-                    wpSliderFloat('Видна не дальше (м)', 'hideDistance', 5.0, 1000.0, '%.0f')
-                    wpSliderFloat('Размер значка (м)', 'markerRadius', 0.3, 6.0, '%.1f')
-                    wpSliderInt('Сегменты окружности', 'markerSegments', 8, 120)
-                    wpSliderInt('Толщина линий', 'markerWidth', 1, 6)
-                    wpSliderFloat('Смещение от земли (м)', 'groundOffset', 0.0, 0.2, '%.2f')
-                    colorEditArgb('Цвет значка', WP, 'markerColor')
+                    wpSliderFloat('Г‚ГЁГ¤Г­Г  Г­ГҐ Г¤Г Г«ГјГёГҐ (Г¬)', 'hideDistance', 5.0, 1000.0, '%.0f')
+                    wpSliderFloat('ГђГ Г§Г¬ГҐГ° Г§Г­Г Г·ГЄГ  (Г¬)', 'markerRadius', 0.3, 6.0, '%.1f')
+                    wpSliderInt('Г‘ГҐГЈГ¬ГҐГ­ГІГ» Г®ГЄГ°ГіГ¦Г­Г®Г±ГІГЁ', 'markerSegments', 8, 120)
+                    wpSliderInt('Г’Г®Г«Г№ГЁГ­Г  Г«ГЁГ­ГЁГ©', 'markerWidth', 1, 6)
+                    wpSliderFloat('Г‘Г¬ГҐГ№ГҐГ­ГЁГҐ Г®ГІ Г§ГҐГ¬Г«ГЁ (Г¬)', 'groundOffset', 0.0, 0.2, '%.2f')
+                    colorEditArgb('Г–ГўГҐГІ Г§Г­Г Г·ГЄГ ', WP, 'markerColor')
                     imgui.PopItemWidth()
-                    if toggleSwitch(u8'Линия до метки', imgui.new.bool(WP.showLine)) then
+                    if toggleSwitch(u8'Г‹ГЁГ­ГЁГї Г¤Г® Г¬ГҐГІГЄГЁ', imgui.new.bool(WP.showLine)) then
                         WP.showLine = not WP.showLine
                     end
                     if WP.showLine then
                         imgui.PushItemWidth(180)
-                        wpSliderInt('Толщина трейсера', 'lineWidth', 1, 6)
-                        colorEditArgb('Цвет трейсера', WP, 'lineColor')
+                        wpSliderInt('Г’Г®Г«Г№ГЁГ­Г  ГІГ°ГҐГ©Г±ГҐГ°Г ', 'lineWidth', 1, 6)
+                        colorEditArgb('Г–ГўГҐГІ ГІГ°ГҐГ©Г±ГҐГ°Г ', WP, 'lineColor')
                         imgui.PopItemWidth()
                     end
-                    if toggleSwitch(u8'Показывать расстояние', imgui.new.bool(WP.showDistance)) then
+                    if toggleSwitch(u8'ГЏГ®ГЄГ Г§Г»ГўГ ГІГј Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ', imgui.new.bool(WP.showDistance)) then
                         WP.showDistance = not WP.showDistance
                     end
-                    if toggleSwitch(u8'Разворачивать к метке', imgui.new.bool(WP.autoRotate)) then
+                    if toggleSwitch(u8'ГђГ Г§ГўГ®Г°Г Г·ГЁГўГ ГІГј ГЄ Г¬ГҐГІГЄГҐ', imgui.new.bool(WP.autoRotate)) then
                         WP.autoRotate = not WP.autoRotate
                     end
                     if WP.autoRotate then
                         imgui.PushItemWidth(180)
-                        wpSliderFloat('Наклон камеры после выхода', 'camAngle', 0.0, 45.0, '%.0f')
+                        wpSliderFloat('ГЌГ ГЄГ«Г®Г­ ГЄГ Г¬ГҐГ°Г» ГЇГ®Г±Г«ГҐ ГўГ»ГµГ®Г¤Г ', 'camAngle', 0.0, 45.0, '%.0f')
                         imgui.PopItemWidth()
                     end
-                    if toggleSwitch(u8'Лок на свою машину', imgui.new.bool(config.additional.carlock)) then
+                    if toggleSwitch(u8'Г‹Г®ГЄ Г­Г  Г±ГўГ®Гѕ Г¬Г ГёГЁГ­Гі', imgui.new.bool(config.additional.carlock)) then
                         config.additional.carlock = not config.additional.carlock
                         inicfg.save(config, "zoopark")
                     end
-                    if toggleSwitch(u8'Удалять метку, когда дошел', imgui.new.bool(WP.autoRemove)) then
+                    if toggleSwitch(u8'Г“Г¤Г Г«ГїГІГј Г¬ГҐГІГЄГі, ГЄГ®ГЈГ¤Г  Г¤Г®ГёГҐГ«', imgui.new.bool(WP.autoRemove)) then
                         WP.autoRemove = not WP.autoRemove
                     end
                     imgui.Separator()
-                    if imgui.Button(u8'Запомнить точку посадки') then saveDoorPoint() end
-                    if imgui.Button(u8'Сбросить точку посадки') then resetDoorPoints() end
-                    if imgui.Button(u8'На мою позицию') then setWp(getCharCoordinates(PLAYER_PED)) end
+                    if imgui.Button(u8'Г‡Г ГЇГ®Г¬Г­ГЁГІГј ГІГ®Г·ГЄГі ГЇГ®Г±Г Г¤ГЄГЁ') then saveDoorPoint() end
+                    if imgui.Button(u8'Г‘ГЎГ°Г®Г±ГЁГІГј ГІГ®Г·ГЄГі ГЇГ®Г±Г Г¤ГЄГЁ') then resetDoorPoints() end
+                    if imgui.Button(u8'ГЌГ  Г¬Г®Гѕ ГЇГ®Г§ГЁГ¶ГЁГѕ') then setWp(getCharCoordinates(PLAYER_PED)) end
                     imgui.SameLine()
-                    if imgui.Button(u8'Убрать метку') then carLockOff() hasWp, wpCar = false, nil end
-                    if imgui.Button(u8'Закрыть') then
+                    if imgui.Button(u8'Г“ГЎГ°Г ГІГј Г¬ГҐГІГЄГі') then carLockOff() hasWp, wpCar = false, nil end
+                    if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                         inicfg.save(config, "zoopark")
                         imgui.CloseCurrentPopup()
                         wpSettings = false
@@ -2780,22 +2780,22 @@ local newFrame = imgui.OnFrame(
                 imgui.EndPopup()
             end
         end
-        if ejectSettings then imgui.OpenPopup(u8'Настройки авто-выкидывания')
-            if (imgui.BeginPopupModal(u8'Настройки авто-выкидывания', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+        if ejectSettings then imgui.OpenPopup(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г ГўГІГ®-ГўГ»ГЄГЁГ¤Г»ГўГ Г­ГЁГї')
+            if (imgui.BeginPopupModal(u8'ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г ГўГІГ®-ГўГ»ГЄГЁГ¤Г»ГўГ Г­ГЁГї', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
                     local ce = config.carejector
                     imgui.PushItemWidth(180)
-                    if imgui.SliderInt(u8'Задержка (мс)', ejectIntervalinput, 0, 10000) then
+                    if imgui.SliderInt(u8'Г‡Г Г¤ГҐГ°Г¦ГЄГ  (Г¬Г±)', ejectIntervalinput, 0, 10000) then
                         ce.interval = ejectIntervalinput[0]
                     end
                     imgui.PopItemWidth()
-                    ia.Hint('##ejectinterval', u8'Пауза между попытками /eject. Ctrl+клик - ввести число', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                    if toggleSwitch(u8'Выключать после успешного выкидывания', imgui.new.bool(ce.autooff)) then
+                    ia.Hint('##ejectinterval', u8'ГЏГ ГіГ§Г  Г¬ГҐГ¦Г¤Гі ГЇГ®ГЇГ»ГІГЄГ Г¬ГЁ /eject. Ctrl+ГЄГ«ГЁГЄ - ГўГўГҐГ±ГІГЁ Г·ГЁГ±Г«Г®', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                    if toggleSwitch(u8'Г‚Г»ГЄГ«ГѕГ·Г ГІГј ГЇГ®Г±Г«ГҐ ГіГ±ГЇГҐГёГ­Г®ГЈГ® ГўГ»ГЄГЁГ¤Г»ГўГ Г­ГЁГї', imgui.new.bool(ce.autooff)) then
                         ce.autooff = not ce.autooff
                     end
-                    if toggleSwitch(u8'Скрывать сообщения о флуде и попытках', imgui.new.bool(ce.suppress)) then
+                    if toggleSwitch(u8'Г‘ГЄГ°Г»ГўГ ГІГј Г±Г®Г®ГЎГ№ГҐГ­ГЁГї Г® ГґГ«ГіГ¤ГҐ ГЁ ГЇГ®ГЇГ»ГІГЄГ Гµ', imgui.new.bool(ce.suppress)) then
                         ce.suppress = not ce.suppress
                     end
-                    if toggleSwitch(u8'Сообщение в чат после выкидывания', imgui.new.bool(ce.chatsucc)) then
+                    if toggleSwitch(u8'Г‘Г®Г®ГЎГ№ГҐГ­ГЁГҐ Гў Г·Г ГІ ГЇГ®Г±Г«ГҐ ГўГ»ГЄГЁГ¤Г»ГўГ Г­ГЁГї', imgui.new.bool(ce.chatsucc)) then
                         ce.chatsucc = not ce.chatsucc
                     end
                     if ce.chatsucc then
@@ -2806,19 +2806,19 @@ local newFrame = imgui.OnFrame(
                         imgui.PopItemWidth()
                     end
                     imgui.Separator()
-                    if toggleSwitch(u8'Не выкидывать игроков из игнор-листа', imgui.new.bool(ce.useignore)) then
+                    if toggleSwitch(u8'ГЌГҐ ГўГ»ГЄГЁГ¤Г»ГўГ ГІГј ГЁГЈГ°Г®ГЄГ®Гў ГЁГ§ ГЁГЈГ­Г®Г°-Г«ГЁГ±ГІГ ', imgui.new.bool(ce.useignore)) then
                         ce.useignore = not ce.useignore
                     end
                     imgui.PushItemWidth(200)
                     imgui.InputText('##ejectnick', ejectNickbuf, sizeof(ejectNickbuf) - 1)
                     imgui.PopItemWidth()
                     imgui.SameLine()
-                    if imgui.Button(u8'Добавить в игнор') then
+                    if imgui.Button(u8'Г„Г®ГЎГ ГўГЁГІГј Гў ГЁГЈГ­Г®Г°') then
                         addEjectIgnore(u8:decode(str(ejectNickbuf)))
                         ejectNickbuf[0] = 0
                     end
                     imgui.BeginChild('##ejectignore', imgui.ImVec2(320, 90), true)
-                    if #ejectIgnore == 0 then imgui.TextDisabled(u8'Игнор-лист пуст') end
+                    if #ejectIgnore == 0 then imgui.TextDisabled(u8'Г€ГЈГ­Г®Г°-Г«ГЁГ±ГІ ГЇГіГ±ГІ') end
                     for i, nick in ipairs(ejectIgnore) do
                         if imgui.Button(faicons('xmark') .. '##ejectdel' .. i) then
                             removeEjectIgnore(i)
@@ -2830,7 +2830,7 @@ local newFrame = imgui.OnFrame(
                     imgui.EndChild()
                     imgui.Separator()
                     imgui.PushItemWidth(180)
-                    if imgui.SliderFloat(u8'Игроки рядом (м)', ejectDistinput, 1.0, 100.0, '%.0f') then
+                    if imgui.SliderFloat(u8'Г€ГЈГ°Г®ГЄГЁ Г°ГїГ¤Г®Г¬ (Г¬)', ejectDistinput, 1.0, 100.0, '%.0f') then
                         ce.dist = ejectDistinput[0]
                     end
                     imgui.PopItemWidth()
@@ -2844,15 +2844,15 @@ local newFrame = imgui.OnFrame(
                                 local x, y, z = getCharCoordinates(ped)
                                 local d = getDistanceBetweenCoords3d(px, py, pz, x, y, z)
                                 if d <= ce.dist and not isEjectIgnored(nick) then
-                                    if imgui.Button(u8'В игнор##ejectnear' .. id) then addEjectIgnore(nick) end
+                                    if imgui.Button(u8'Г‚ ГЁГЈГ­Г®Г°##ejectnear' .. id) then addEjectIgnore(nick) end
                                     imgui.SameLine()
-                                    imgui.Text(u8(string.format('[%d] %s - %.1f м', id, nick, d)))
+                                    imgui.Text(u8(string.format('[%d] %s - %.1f Г¬', id, nick, d)))
                                 end
                             end
                         end
                     end
                     imgui.EndChild()
-                    if imgui.Button(u8'Закрыть') then
+                    if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј') then
                         inicfg.save(config, "zoopark")
                         imgui.CloseCurrentPopup()
                         ejectSettings = false
@@ -2860,8 +2860,8 @@ local newFrame = imgui.OnFrame(
                 imgui.EndPopup()
             end
         end
-        if reconnectSettings then imgui.OpenPopup(u8'Реконнект по серверам')
-            if (imgui.BeginPopupModal(u8'Реконнект по серверам', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
+        if reconnectSettings then imgui.OpenPopup(u8'ГђГҐГЄГ®Г­Г­ГҐГЄГІ ГЇГ® Г±ГҐГ°ГўГҐГ°Г Г¬')
+            if (imgui.BeginPopupModal(u8'ГђГҐГЄГ®Г­Г­ГҐГЄГІ ГЇГ® Г±ГҐГ°ГўГҐГ°Г Г¬', _, imgui.WindowFlags.AlwaysAutoResize + imgui.WindowFlags.NoMove + imgui.WindowFlags.NoResize + imgui.WindowFlags.NoCollapse)) then
                     local colors = imgui.GetStyle().Colors
                     local current = currentServerIndex()
                     local ip, port = sampGetCurrentServerAddress()
@@ -2871,24 +2871,24 @@ local newFrame = imgui.OnFrame(
                         renderWindow[0] = false
                     end
 
-                    imgui.TextDisabled(u8'Текущий сервер')
+                    imgui.TextDisabled(u8'Г’ГҐГЄГіГ№ГЁГ© Г±ГҐГ°ГўГҐГ°')
                     imgui.Text(faicons('location_dot') .. ' ' .. u8(parseServer()))
                     imgui.SameLine()
                     imgui.TextDisabled(tostring(ip) .. ':' .. tostring(port))
-                    if imgui.Button(faicons('arrows_rotate') .. u8(reconnectState.busy and '  Отменить подключение' or '  Переподключиться'), imgui.ImVec2(340, 30)) then
+                    if imgui.Button(faicons('arrows_rotate') .. u8(reconnectState.busy and '  ГЋГІГ¬ГҐГ­ГЁГІГј ГЇГ®Г¤ГЄГ«ГѕГ·ГҐГ­ГЁГҐ' or '  ГЏГҐГ°ГҐГЇГ®Г¤ГЄГ«ГѕГ·ГЁГІГјГ±Гї'), imgui.ImVec2(340, 30)) then
                         reconnectCurrent()
                         closeReconnect()
                     end
 
                     imgui.Separator()
-                    imgui.TextDisabled(u8'Другой сервер')
+                    imgui.TextDisabled(u8'Г„Г°ГіГЈГ®Г© Г±ГҐГ°ГўГҐГ°')
                     imgui.AlignTextToFramePadding()
-                    imgui.Text(u8'Ник')
+                    imgui.Text(u8'ГЌГЁГЄ')
                     imgui.SameLine(50)
                     imgui.PushItemWidth(295)
                     imgui.InputText('##reconnectnick', reconnectNickbuf, sizeof(reconnectNickbuf) - 1)
                     imgui.PopItemWidth()
-                    imgui.TextDisabled(u8'Пусто - зайти с текущим ником. Ник запоминается для сервера')
+                    imgui.TextDisabled(u8'ГЏГіГ±ГІГ® - Г§Г Г©ГІГЁ Г± ГІГҐГЄГіГ№ГЁГ¬ Г­ГЁГЄГ®Г¬. ГЌГЁГЄ Г§Г ГЇГ®Г¬ГЁГ­Г ГҐГІГ±Гї Г¤Г«Гї Г±ГҐГ°ГўГҐГ°Г ')
                     local connect = false
                     imgui.BeginChild('##servers', imgui.ImVec2(340, 200), true)
                     for i, s in ipairs(arizonaServers) do
@@ -2899,7 +2899,7 @@ local newFrame = imgui.OnFrame(
                         end
                         imgui.SameLine(200)
                         if i == current then
-                            imgui.TextColored(colors[imgui.Col.CheckMark], u8'вы здесь')
+                            imgui.TextColored(colors[imgui.Col.CheckMark], u8'ГўГ» Г§Г¤ГҐГ±Гј')
                         else
                             local savedNick = reconnectSavedNick(s)
                             imgui.TextDisabled(u8(savedNick or ' '))
@@ -2907,7 +2907,7 @@ local newFrame = imgui.OnFrame(
                     end
                     imgui.EndChild()
                     local server = arizonaServers[reconnectSelected or 0]
-                    local label = server and ('  Подключиться к ' .. server.name) or '  Выберите сервер'
+                    local label = server and ('  ГЏГ®Г¤ГЄГ«ГѕГ·ГЁГІГјГ±Гї ГЄ ' .. server.name) or '  Г‚Г»ГЎГҐГ°ГЁГІГҐ Г±ГҐГ°ГўГҐГ°'
                     if imgui.Button(faicons('right_to_bracket') .. u8(label) .. '##connect', imgui.ImVec2(340, 30)) or connect then
                         if server then
                             local nick = u8:decode(str(reconnectNickbuf)):gsub('%s+', '')
@@ -2922,10 +2922,10 @@ local newFrame = imgui.OnFrame(
                             end
                         end
                     end
-                    imgui.TextDisabled(u8'Двойной клик по серверу - сразу подключиться')
+                    imgui.TextDisabled(u8'Г„ГўГ®Г©Г­Г®Г© ГЄГ«ГЁГЄ ГЇГ® Г±ГҐГ°ГўГҐГ°Гі - Г±Г°Г Г§Гі ГЇГ®Г¤ГЄГ«ГѕГ·ГЁГІГјГ±Гї')
 
                     imgui.Separator()
-                    if toggleSwitch(u8'Команда реконнекта', imgui.new.bool(config.reconnect.cmdon)) then
+                    if toggleSwitch(u8'ГЉГ®Г¬Г Г­Г¤Г  Г°ГҐГЄГ®Г­Г­ГҐГЄГІГ ', imgui.new.bool(config.reconnect.cmdon)) then
                         config.reconnect.cmdon = not config.reconnect.cmdon
                     end
                     if config.reconnect.cmdon then
@@ -2936,8 +2936,8 @@ local newFrame = imgui.OnFrame(
                         end
                         imgui.PopItemWidth()
                     end
-                    ia.Hint('##reconnectcmd', u8'Команда в чат, которая переподключает к текущему серверу', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
-                    if imgui.Button(u8'Закрыть', imgui.ImVec2(340, 0)) then
+                    ia.Hint('##reconnectcmd', u8'ГЉГ®Г¬Г Г­Г¤Г  Гў Г·Г ГІ, ГЄГ®ГІГ®Г°Г Гї ГЇГҐГ°ГҐГЇГ®Г¤ГЄГ«ГѕГ·Г ГҐГІ ГЄ ГІГҐГЄГіГ№ГҐГ¬Гі Г±ГҐГ°ГўГҐГ°Гі', imgui.GetStyle().Colors[imgui.Col.TextDisabled])
+                    if imgui.Button(u8'Г‡Г ГЄГ°Г»ГІГј', imgui.ImVec2(340, 0)) then
                         inicfg.save(config, "zoopark")
                         imgui.CloseCurrentPopup()
                         reconnectSettings = false
@@ -2975,12 +2975,12 @@ function main()
         if autoExit.armed then
             autoExit.armed = false
             autoExit.test = false
-            msg('Тест автовыхода выключен', 'bad')
+            msg('Г’ГҐГ±ГІ Г ГўГІГ®ГўГ»ГµГ®Г¤Г  ГўГ»ГЄГ«ГѕГ·ГҐГ­', 'bad')
         else
             autoExit.armed = true
             autoExit.test = true
             autoExit.armedAt = os.clock()
-            msg('Тест автовыхода включён: подбегите к двери риелторки', 'good')
+            msg('Г’ГҐГ±ГІ Г ГўГІГ®ГўГ»ГµГ®Г¤Г  ГўГЄГ«ГѕГ·ВёГ­: ГЇГ®Г¤ГЎГҐГЈГЁГІГҐ ГЄ Г¤ГўГҐГ°ГЁ Г°ГЁГҐГ«ГІГ®Г°ГЄГЁ', 'good')
         end
     end)
 
@@ -2995,7 +2995,7 @@ function main()
         os.rename(getGameDirectory() .. "/moonloader/" .. thisScript().filename,
                   getGameDirectory() .. "/moonloader/zoopark.lua")
     end
-    msg('Загружен! Активация: ' .. badcolor .. 'F2 {ffffff}или ' ..  badcolor ..'/zoopark', "bad")
+    msg('Г‡Г ГЈГ°ГіГ¦ГҐГ­! ГЂГЄГІГЁГўГ Г¶ГЁГї: ' .. badcolor .. 'F2 {ffffff}ГЁГ«ГЁ ' ..  badcolor ..'/zoopark', "bad")
 
     addEventHandler('onWindowMessage', function(var_msg, wparam, lparam)
         if fastmapEdit and var_msg == 0x020A then
@@ -3103,7 +3103,7 @@ function ev.onShowTextDraw(textdrawId, data)
 end
 
 function ev.onCreate3DText(id, color, position, distance, testLOS, attachedPlayerId, attachedVehicleId, text)
-    if config.additional.fams and config.additional.famNameOff and text:find('Семейный транспорт', 1, true) then
+    if config.additional.fams and config.additional.famNameOff and text:find('Г‘ГҐГ¬ГҐГ©Г­Г»Г© ГІГ°Г Г­Г±ГЇГ®Г°ГІ', 1, true) then
         return false
     end
 end
@@ -3113,21 +3113,21 @@ function ev.onShowDialog(id, style, title, b1, b2, text)
     if para.onDialog(id, style, title, text) then
         return false
     end
-    if config.additional.fams and config.additional.famDialogOff and title:find('Аренда семейного авто', 1, true) then
+    if config.additional.fams and config.additional.famDialogOff and title:find('ГЂГ°ГҐГ­Г¤Г  Г±ГҐГ¬ГҐГ©Г­Г®ГЈГ® Г ГўГІГ®', 1, true) then
         lua_thread.create(function()
             wait(50)
             sampSendDialogResponse(id, 1, nil, nil)
         end)
         return false
     end
-    if title:find("Проверка на робота") then
+    if title:find("ГЏГ°Г®ГўГҐГ°ГЄГ  Г­Г  Г°Г®ГЎГ®ГІГ ") then
         did = id
         capCount = 0
         start = os.clock()
     end
-    if string.match(text, "Текущее время") then
-		chislo, mesyac, god = string.match(text, "Сегодняшняя дата: 	{2EA42E}(%d+):(%d+):(%d+)")
-		chas, minuti, sekundi = string.match(text, "Текущее время: 	{345690}(%d+):(%d+):(%d+)")
+    if string.match(text, "Г’ГҐГЄГіГ№ГҐГҐ ГўГ°ГҐГ¬Гї") then
+		chislo, mesyac, god = string.match(text, "Г‘ГҐГЈГ®Г¤Г­ГїГёГ­ГїГї Г¤Г ГІГ : 	{2EA42E}(%d+):(%d+):(%d+)")
+		chas, minuti, sekundi = string.match(text, "Г’ГҐГЄГіГ№ГҐГҐ ГўГ°ГҐГ¬Гї: 	{345690}(%d+):(%d+):(%d+)")
 		datetime = {year = god,month = mesyac,day = chislo,hour = chas,min = minuti,sec = sekundi}
 		servernoe = tostring(os.time(datetime)) - os.time()
 	end
@@ -3203,11 +3203,11 @@ end
 function ev.onServerMessage(color, text)
     if config.additional.fams and config.additional.famDialogOff then
         local clean = text:gsub('{%x%x%x%x%x%x}', '')
-        if clean:find('Этот транспорт принадлежит семье', 1, true) or clean:find('транспорт будет отправлен в семейный пар', 1, true) then
+        if clean:find('ГќГІГ®ГІ ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁГІ Г±ГҐГ¬ГјГҐ', 1, true) or clean:find('ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЎГіГ¤ГҐГІ Г®ГІГЇГ°Г ГўГ«ГҐГ­ Гў Г±ГҐГ¬ГҐГ©Г­Г»Г© ГЇГ Г°', 1, true) then
             return false
         end
     end
-    if text:find('{90EE90}Поздравляем! Теперь этот транспорт принадлежит вам!') and type(time) == 'number' then
+    if text:find('{90EE90}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГҐГ¬! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁГІ ГўГ Г¬!') and type(time) == 'number' then
       config.captcha.vcode = config.captcha.vcode + 1
       if time < config.captcha.record or config.captcha.record == 0 then
           config.captcha.record = floorStep(time, 0.001)
@@ -3219,13 +3219,13 @@ function ev.onServerMessage(color, text)
           else sampSendChat((config.main.text)) end
       end
       if config.customization.recolor and config.main.jt and time ~= nil then 
-        sampAddChatMessage(string.format(goodcolor ..'Поздравляем! Теперь этот транспорт принадлежит вам! [%.3f]', time), -1)
+        sampAddChatMessage(string.format(goodcolor ..'ГЏГ®Г§Г¤Г°Г ГўГ«ГїГҐГ¬! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁГІ ГўГ Г¬! [%.3f]', time), -1)
         return false
     elseif config.main.jt and time ~= nil then 
-        sampAddChatMessage(string.format('{90EE90}Поздравляем! Теперь этот транспорт принадлежит вам! [%.3f]', time), -1)
+        sampAddChatMessage(string.format('{90EE90}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГҐГ¬! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁГІ ГўГ Г¬! [%.3f]', time), -1)
         return false
     elseif config.customization.recolor then
-          sampAddChatMessage(goodcolor ..'Поздравляем! Теперь этот транспорт принадлежит вам!', -1)
+          sampAddChatMessage(goodcolor ..'ГЏГ®Г§Г¤Г°Г ГўГ«ГїГҐГ¬! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁГІ ГўГ Г¬!', -1)
           return false
       end
     end
@@ -3236,10 +3236,10 @@ function ev.onServerMessage(color, text)
     end
     if text:find('PC LAUNCHER') then isLauncherActive = true return false end
     if config.additional.carejector then
-        if config.carejector.suppress and (text:find('Не флуди!') or text:find('попытался выкинуть из транспорта игрока')) then
+        if config.carejector.suppress and (text:find('ГЌГҐ ГґГ«ГіГ¤ГЁ!') or text:find('ГЇГ®ГЇГ»ГІГ Г«Г±Гї ГўГ»ГЄГЁГ­ГіГІГј ГЁГ§ ГІГ°Г Г­Г±ГЇГ®Г°ГІГ  ГЁГЈГ°Г®ГЄГ ')) then
             return false
         end
-        if text:find("выкинул") then
+        if text:find("ГўГ»ГЄГЁГ­ГіГ«") then
             if config.carejector.chatsucc and tostring(config.carejector.succtext) ~= '' then
                 sampSendChat(tostring(config.carejector.succtext))
             end
@@ -3248,7 +3248,7 @@ function ev.onServerMessage(color, text)
             end
         end
     end
-    if text:find('этот бизнес ваш!') and color == 1941201407 and type(time) == 'number' then
+    if text:find('ГЅГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГўГ Гё!') and color == 1941201407 and type(time) == 'number' then
       config.captcha.vcode = config.captcha.vcode + 1
       if time < config.captcha.record or config.captcha.record == 0 then
           config.captcha.record = floorStep(time, 0.001)
@@ -3260,17 +3260,17 @@ function ev.onServerMessage(color, text)
           else sampSendChat((config.main.text)) end
       end
       if config.customization.recolor and config.main.jt and time ~= nil then 
-        sampAddChatMessage(string.format(goodcolor ..'[Информация] {FFFFFF}Поздравляю! Теперь этот бизнес ваш! [%.3f]', time), -1)
+        sampAddChatMessage(string.format(goodcolor ..'[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГўГ Гё! [%.3f]', time), -1)
         return false
     elseif config.main.jt and time ~= nil then 
-        sampAddChatMessage(string.format('{73B461}[Информация] {FFFFFF}Поздравляю! Теперь этот бизнес ваш! [%.3f]', time), -1)
+        sampAddChatMessage(string.format('{73B461}[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГўГ Гё! [%.3f]', time), -1)
         return false
     elseif config.customization.recolor then
-          sampAddChatMessage(goodcolor ..'[Информация] {FFFFFF}Поздравляю! Теперь этот бизнес ваш!', -1)
+          sampAddChatMessage(goodcolor ..'[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГўГ Гё!', -1)
           return false
       end
     end
-    if text:find('этот дом ваш!') and color == 1941201407 and type(time) == 'number' then 
+    if text:find('ГЅГІГ®ГІ Г¤Г®Г¬ ГўГ Гё!') and color == 1941201407 and type(time) == 'number' then 
       config.captcha.vcode = config.captcha.vcode + 1
       if time < config.captcha.record or config.captcha.record == 0 then
           config.captcha.record = floorStep(time, 0.001)
@@ -3282,111 +3282,111 @@ function ev.onServerMessage(color, text)
           else sampSendChat((config.main.text)) end
       end
       if config.customization.recolor and config.main.jt and time ~= nil then 
-        sampAddChatMessage(string.format(goodcolor ..'[Информация] {FFFFFF}Поздравляю! Теперь этот дом ваш! [%.3f]', time), -1)
+        sampAddChatMessage(string.format(goodcolor ..'[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ Г¤Г®Г¬ ГўГ Гё! [%.3f]', time), -1)
         return false
     elseif config.main.jt and time ~= nil then 
-        sampAddChatMessage(string.format('{73B461}[Информация] {FFFFFF}Поздравляю! Теперь этот дом ваш! [%.3f]', time), -1)
+        sampAddChatMessage(string.format('{73B461}[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ Г¤Г®Г¬ ГўГ Гё! [%.3f]', time), -1)
         return false
     elseif config.customization.recolor then
-          sampAddChatMessage(goodcolor ..'[Информация] {FFFFFF}Поздравляю! Теперь этот дом ваш!', -1)
+          sampAddChatMessage(goodcolor ..'[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ! Г’ГҐГЇГҐГ°Гј ГЅГІГ®ГІ Г¤Г®Г¬ ГўГ Гё!', -1)
           return false
       end
     end
-    if text:find('Ответ неверный!') and color == -10270721 then 
+    if text:find('ГЋГІГўГҐГІ Г­ГҐГўГҐГ°Г­Г»Г©!') and color == -10270721 then 
       config.captcha.ncode = config.captcha.ncode + 1
       if config.customization.recolor and config.main.jt and time ~= nil then
-          sampAddChatMessage(string.format(badcolor ..'[Ошибка] {FFFFFF}Ответ неверный! [%.3f]', time), -1)
+          sampAddChatMessage(string.format(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЋГІГўГҐГІ Г­ГҐГўГҐГ°Г­Г»Г©! [%.3f]', time), -1)
           return false
       elseif config.main.jt and time ~= nil then
-          sampAddChatMessage(string.format('{FF6347}[Ошибка] {FFFFFF}Ответ неверный! [%.3f]', time), -1)
+          sampAddChatMessage(string.format('{FF6347}[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЋГІГўГҐГІ Г­ГҐГўГҐГ°Г­Г»Г©! [%.3f]', time), -1)
           return false
       elseif config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Ответ неверный!', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЋГІГўГҐГІ Г­ГҐГўГҐГ°Г­Г»Г©!', -1)
           return false
       end
     end
-    if text:find('Неверный код!') and color == -10270721 then 
+    if text:find('ГЌГҐГўГҐГ°Г­Г»Г© ГЄГ®Г¤!') and color == -10270721 then 
       config.captcha.ncode = config.captcha.ncode + 1
       if config.customization.recolor and config.main.jt and time ~= nil then 
-          sampAddChatMessage(string.format(badcolor ..'[Ошибка] {FFFFFF}Неверный код! [%.3f]', time), -1)
+          sampAddChatMessage(string.format(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЌГҐГўГҐГ°Г­Г»Г© ГЄГ®Г¤! [%.3f]', time), -1)
           return false
       elseif config.main.jt and time ~= nil then 
-          sampAddChatMessage(string.format('{FF6347}[Ошибка] {FFFFFF}Неверный код! [%.3f]', time), -1)
+          sampAddChatMessage(string.format('{FF6347}[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЌГҐГўГҐГ°Г­Г»Г© ГЄГ®Г¤! [%.3f]', time), -1)
           return false
       elseif config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Неверный код!', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЌГҐГўГҐГ°Г­Г»Г© ГЄГ®Г¤!', -1)
           return false
       end
     end
-    if text:find('Этот дом уже куплен!') and color == -10270721 then 
+    if text:find('ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГіГЇГ«ГҐГ­!') and color == -10270721 then 
       if config.customization.recolor and config.main.jt and time ~= nil then 
-          sampAddChatMessage(string.format(badcolor ..'[Ошибка] {FFFFFF}Этот дом уже куплен! [%.3f]', time), -1)
+          sampAddChatMessage(string.format(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГіГЇГ«ГҐГ­! [%.3f]', time), -1)
           return false
       elseif config.main.jt and time ~= nil then 
-          sampAddChatMessage(string.format('{FF6347}[Ошибка] {FFFFFF}Этот дом уже куплен! [%.3f]', time), -1)
+          sampAddChatMessage(string.format('{FF6347}[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГіГЇГ«ГҐГ­! [%.3f]', time), -1)
           return false
       elseif config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Этот дом уже куплен!', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГіГЇГ«ГҐГ­!', -1)
           return false
       end
     end
-    if text:find('Этот дом уже кем то куплен!') and color == -10270721 then 
+    if text:find('ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­!') and color == -10270721 then 
       if config.customization.recolor and config.main.jt and time ~= nil then
-          sampAddChatMessage(string.format(badcolor ..'[Ошибка] {FFFFFF}Этот дом уже кем то куплен! [%.3f]', time), -1)
+          sampAddChatMessage(string.format(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­! [%.3f]', time), -1)
           return false
       elseif config.main.jt and time ~= nil then
-          sampAddChatMessage(string.format('{FF6347}[Ошибка] {FFFFFF}Этот дом уже кем то куплен! [%.3f]', time), -1)
+          sampAddChatMessage(string.format('{FF6347}[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­! [%.3f]', time), -1)
           return false
       elseif config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Этот дом уже кем то куплен!', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­!', -1)
           return false
       end
     end
-    if text:find('Этот бизнес уже кем то куплен') and (color == -10270721 or color == -1347440641) then
+    if text:find('ГќГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­') and (color == -10270721 or color == -1347440641) then
       if config.customization.recolor and config.main.jt and time ~= nil then
-          sampAddChatMessage(string.format(badcolor ..'[Ошибка] {FFFFFF}Этот бизнес уже кем то куплен! [%.3f]', time), -1)
+          sampAddChatMessage(string.format(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­! [%.3f]', time), -1)
           return false
       elseif config.main.jt and time ~= nil then
-          sampAddChatMessage(string.format('{FF6347}[Ошибка] {FFFFFF}Этот бизнес уже кем то куплен! [%.3f]', time), -1)
+          sampAddChatMessage(string.format('{FF6347}[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­! [%.3f]', time), -1)
           return false
       elseif config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Этот бизнес уже кем то куплен!', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГіГ¦ГҐ ГЄГҐГ¬ ГІГ® ГЄГіГЇГ«ГҐГ­!', -1)
           return false
       end
     end
-    if text:find('Не флуди!') and color == -10270721 then
+    if text:find('ГЌГҐ ГґГ«ГіГ¤ГЁ!') and color == -10270721 then
       if config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Не флуди!', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЌГҐ ГґГ«ГіГ¤ГЁ!', -1)
           return false
       end
     end
-    if text:find('Вы продали ваш бизнес') and color == 1941201407 then
+    if text:find('Г‚Г» ГЇГ°Г®Г¤Г Г«ГЁ ГўГ Гё ГЎГЁГ§Г­ГҐГ±') and color == 1941201407 then
       if config.customization.recolor then
-          sampAddChatMessage(goodcolor ..'[Информация] {FFFFFF}Вы продали ваш бизнес!', -1)
+          sampAddChatMessage(goodcolor ..'[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}Г‚Г» ГЇГ°Г®Г¤Г Г«ГЁ ГўГ Гё ГЎГЁГ§Г­ГҐГ±!', -1)
           return false
       end
     end
-    if text:find('Вы продали ваш дом') and color == 1941201407 then
+    if text:find('Г‚Г» ГЇГ°Г®Г¤Г Г«ГЁ ГўГ Гё Г¤Г®Г¬') and color == 1941201407 then
       if config.customization.recolor then
-          sampAddChatMessage(goodcolor ..'[Информация] {FFFFFF}Вы продали ваш дом!', -1)
+          sampAddChatMessage(goodcolor ..'[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}Г‚Г» ГЇГ°Г®Г¤Г Г«ГЁ ГўГ Гё Г¤Г®Г¬!', -1)
           return false
       end
     end
-    if text:find('Этот дом только недавно слетел, он будет доступен для покупки в течении 3 часов.') and color == -10270721 then
+    if text:find('ГќГІГ®ГІ Г¤Г®Г¬ ГІГ®Г«ГјГЄГ® Г­ГҐГ¤Г ГўГ­Г® Г±Г«ГҐГІГҐГ«, Г®Г­ ГЎГіГ¤ГҐГІ Г¤Г®Г±ГІГіГЇГҐГ­ Г¤Г«Гї ГЇГ®ГЄГіГЇГЄГЁ Гў ГІГҐГ·ГҐГ­ГЁГЁ 3 Г·Г Г±Г®Гў.') and color == -10270721 then
       if config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Этот дом только недавно слетел, он будет доступен для покупки в течении 3 часов.', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГІГ®Г«ГјГЄГ® Г­ГҐГ¤Г ГўГ­Г® Г±Г«ГҐГІГҐГ«, Г®Г­ ГЎГіГ¤ГҐГІ Г¤Г®Г±ГІГіГЇГҐГ­ Г¤Г«Гї ГЇГ®ГЄГіГЇГЄГЁ Гў ГІГҐГ·ГҐГ­ГЁГЁ 3 Г·Г Г±Г®Гў.', -1)
           return false
       end
     end
-    if text:find('Этот бизнес только недавно слетел, он будет доступен для покупки в течении 3 часов.') and color == -10270721 then
+    if text:find('ГќГІГ®ГІ ГЎГЁГ§Г­ГҐГ± ГІГ®Г«ГјГЄГ® Г­ГҐГ¤Г ГўГ­Г® Г±Г«ГҐГІГҐГ«, Г®Г­ ГЎГіГ¤ГҐГІ Г¤Г®Г±ГІГіГЇГҐГ­ Г¤Г«Гї ГЇГ®ГЄГіГЇГЄГЁ Гў ГІГҐГ·ГҐГ­ГЁГЁ 3 Г·Г Г±Г®Гў.') and color == -10270721 then
       if config.customization.recolor then
-          sampAddChatMessage(badcolor ..'[Ошибка] {FFFFFF}Этот дом только недавно слетел, он будет доступен для покупки в течении 3 часов.', -1)
+          sampAddChatMessage(badcolor ..'[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГќГІГ®ГІ Г¤Г®Г¬ ГІГ®Г«ГјГЄГ® Г­ГҐГ¤Г ГўГ­Г® Г±Г«ГҐГІГҐГ«, Г®Г­ ГЎГіГ¤ГҐГІ Г¤Г®Г±ГІГіГЇГҐГ­ Г¤Г«Гї ГЇГ®ГЄГіГЇГЄГЁ Гў ГІГҐГ·ГҐГ­ГЁГЁ 3 Г·Г Г±Г®Гў.', -1)
           return false
       end
     end
-    if text:find('Капча введена верно!') and color == 1941201407 then
+    if text:find('ГЉГ ГЇГ·Г  ГўГўГҐГ¤ГҐГ­Г  ГўГҐГ°Г­Г®!') and color == 1941201407 then
       if config.customization.recolor then
-          sampAddChatMessage(goodcolor ..'[Информация] {FFFFFF}Капча введена верно!', -1)
+          sampAddChatMessage(goodcolor ..'[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}ГЉГ ГЇГ·Г  ГўГўГҐГ¤ГҐГ­Г  ГўГҐГ°Г­Г®!', -1)
           return false
       end
     end
@@ -3398,7 +3398,7 @@ end
 
 function showCaptcha(dlgId, dlgTitle)
     dlgId = dlgId or trainingDlgId
-    dlgTitle = dlgTitle or '{F89168}Тренировка капчи'
+    dlgTitle = dlgTitle or '{F89168}Г’Г°ГҐГ­ГЁГ°Г®ГўГЄГ  ГЄГ ГЇГ·ГЁ'
     removeTextdraws()
     math.randomseed(os.time() + math.floor(os.clock() * 1000000))
     for i = 1, 20 do math.random() end
@@ -3443,7 +3443,7 @@ function showCaptcha(dlgId, dlgTitle)
         GenerateTextDraw(captchaTable[i + 1], 259 + nextPos, 124, 3 + i * 2, scale)
     end
     captchaTable = {}
-    sampShowDialog(dlgId, dlgTitle, '{FFFFFF}Введите {C6FB4A}5{FFFFFF} символов, которые\nпоявились у Вас {C6FB4A}на{FFFFFF} экране.', 'Принять', 'Отмена', 1)
+    sampShowDialog(dlgId, dlgTitle, '{FFFFFF}Г‚ГўГҐГ¤ГЁГІГҐ {C6FB4A}5{FFFFFF} Г±ГЁГ¬ГўГ®Г«Г®Гў, ГЄГ®ГІГ®Г°Г»ГҐ\nГЇГ®ГїГўГЁГ«ГЁГ±Гј Гі Г‚Г Г± {C6FB4A}Г­Г {FFFFFF} ГЅГЄГ°Г Г­ГҐ.', 'ГЏГ°ГЁГ­ГїГІГј', 'ГЋГІГ¬ГҐГ­Г ', 1)
     captime = os.clock()
 end
 
@@ -3606,7 +3606,7 @@ function convertCoord(xx,yy)
 end
 
 local russian_characters = {
-    [168] = 'Ё', [184] = 'ё', [192] = 'А', [193] = 'Б', [194] = 'В', [195] = 'Г', [196] = 'Д', [197] = 'Е', [198] = 'Ж', [199] = 'З', [200] = 'И', [201] = 'Й', [202] = 'К', [203] = 'Л', [204] = 'М', [205] = 'Н', [206] = 'О', [207] = 'П', [208] = 'Р', [209] = 'С', [210] = 'Т', [211] = 'У', [212] = 'Ф', [213] = 'Х', [214] = 'Ц', [215] = 'Ч', [216] = 'Ш', [217] = 'Щ', [218] = 'Ъ', [219] = 'Ы', [220] = 'Ь', [221] = 'Э', [222] = 'Ю', [223] = 'Я', [224] = 'а', [225] = 'б', [226] = 'в', [227] = 'г', [228] = 'д', [229] = 'е', [230] = 'ж', [231] = 'з', [232] = 'и', [233] = 'й', [234] = 'к', [235] = 'л', [236] = 'м', [237] = 'н', [238] = 'о', [239] = 'п', [240] = 'р', [241] = 'с', [242] = 'т', [243] = 'у', [244] = 'ф', [245] = 'х', [246] = 'ц', [247] = 'ч', [248] = 'ш', [249] = 'щ', [250] = 'ъ', [251] = 'ы', [252] = 'ь', [253] = 'э', [254] = 'ю', [255] = 'я',
+    [168] = 'ВЁ', [184] = 'Вё', [192] = 'ГЂ', [193] = 'ГЃ', [194] = 'Г‚', [195] = 'Гѓ', [196] = 'Г„', [197] = 'Г…', [198] = 'Г†', [199] = 'Г‡', [200] = 'Г€', [201] = 'Г‰', [202] = 'ГЉ', [203] = 'Г‹', [204] = 'ГЊ', [205] = 'ГЌ', [206] = 'ГЋ', [207] = 'ГЏ', [208] = 'Гђ', [209] = 'Г‘', [210] = 'Г’', [211] = 'Г“', [212] = 'Г”', [213] = 'Г•', [214] = 'Г–', [215] = 'Г—', [216] = 'Г', [217] = 'Г™', [218] = 'Гљ', [219] = 'Г›', [220] = 'Гњ', [221] = 'Гќ', [222] = 'Гћ', [223] = 'Гџ', [224] = 'Г ', [225] = 'ГЎ', [226] = 'Гў', [227] = 'ГЈ', [228] = 'Г¤', [229] = 'ГҐ', [230] = 'Г¦', [231] = 'Г§', [232] = 'ГЁ', [233] = 'Г©', [234] = 'ГЄ', [235] = 'Г«', [236] = 'Г¬', [237] = 'Г­', [238] = 'Г®', [239] = 'ГЇ', [240] = 'Г°', [241] = 'Г±', [242] = 'ГІ', [243] = 'Гі', [244] = 'Гґ', [245] = 'Гµ', [246] = 'Г¶', [247] = 'Г·', [248] = 'Гё', [249] = 'Г№', [250] = 'Гє', [251] = 'Г»', [252] = 'Гј', [253] = 'ГЅ', [254] = 'Гѕ', [255] = 'Гї',
 }
 function string.rlower(s)
     s = tostring(s):lower()
@@ -3711,8 +3711,8 @@ function autoExitOnDialog(title, text)
     if not config.additional.autoExit then return end
     local t = tostring(title or ''):gsub('{%x%x%x%x%x%x}', '')
     local x = tostring(text or ''):gsub('{%x%x%x%x%x%x}', '')
-    if t:find('Разрешение на покупку имущества', 1, true)
-        and x:find('Вы успешно приобрели разрешение', 1, true) then
+    if t:find('ГђГ Г§Г°ГҐГёГҐГ­ГЁГҐ Г­Г  ГЇГ®ГЄГіГЇГЄГі ГЁГ¬ГіГ№ГҐГ±ГІГўГ ', 1, true)
+        and x:find('Г‚Г» ГіГ±ГЇГҐГёГ­Г® ГЇГ°ГЁГ®ГЎГ°ГҐГ«ГЁ Г°Г Г§Г°ГҐГёГҐГ­ГЁГҐ', 1, true) then
         autoExitArm('dialog')
     end
 end
@@ -3730,7 +3730,7 @@ function zpCheckUpdate()
     if found then
         sampProcessChatInput('/zpupdate')
     else
-        msg('Положите zoopark_updater.lua в папку moonloader', 'bad')
+        msg('ГЏГ®Г«Г®Г¦ГЁГІГҐ zoopark_updater.lua Гў ГЇГ ГЇГЄГі moonloader', 'bad')
     end
 end
 
@@ -3863,7 +3863,7 @@ mapOverlayFrame = imgui.OnFrame(
         local ok, err = pcall(drawMapOverlay)
         if not ok and not safeDrawLogged then
             safeDrawLogged = true
-            print('[zoopark] ошибка отрисовки: ' .. tostring(err))
+            print('[zoopark] Г®ГёГЁГЎГЄГ  Г®ГІГ°ГЁГ±Г®ГўГЄГЁ: ' .. tostring(err))
         end
     end
 )
