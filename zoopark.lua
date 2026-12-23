@@ -1,5 +1,5 @@
 local author = 'trapa'
-
+-- проверка кодировки файла (не менять)
 local ev = require('lib.samp.events')
 local imgui = require('mimgui')
 local ia = require('ADDONS')
