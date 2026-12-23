@@ -1,6 +1,6 @@
 script_name('zoopark_updater')
 script_author('zoopark')
-script_version('1.0')
+script_version('1.2')
 
 
 local REPO = 'trapqa/zoopark-helper'
@@ -47,9 +47,61 @@ local function download(url, path)
     return finished and doesFileExist(path)
 end
 
+local cp1251Marker = '\239\240\238\226\229\240\234\224'
+local cp1251Unicode = {
+    1026, 1027, 8218, 1107, 8222, 8230, 8224, 8225, 8364, 8240, 1033, 8249, 1034, 1036, 1035, 1039,
+    1106, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 0, 8482, 1113, 8250, 1114, 1116, 1115, 1119,
+    160, 1038, 1118, 1032, 164, 1168, 166, 167, 1025, 169, 1028, 171, 172, 173, 174, 1031,
+    176, 177, 1030, 1110, 1169, 181, 182, 183, 1105, 8470, 1108, 187, 1112, 1029, 1109, 1111,
+    1040, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055,
+    1056, 1057, 1058, 1059, 1060, 1061, 1062, 1063, 1064, 1065, 1066, 1067, 1068, 1069, 1070, 1071,
+    1072, 1073, 1074, 1075, 1076, 1077, 1078, 1079, 1080, 1081, 1082, 1083, 1084, 1085, 1086, 1087,
+    1088, 1089, 1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099, 1100, 1101, 1102, 1103
+}
+
+local utf8ToByte = {}
+for i, cp in ipairs(cp1251Unicode) do
+    if cp > 0 then
+        local seq
+        if cp < 2048 then
+            seq = string.char(192 + math.floor(cp / 64), 128 + cp % 64)
+        else
+            seq = string.char(224 + math.floor(cp / 4096),
+                128 + math.floor(cp / 64) % 64, 128 + cp % 64)
+        end
+        utf8ToByte[seq] = string.char(i + 127)
+    end
+end
+
+local function normalizeEncoding(code)
+    if code:sub(1, 3) == '\239\187\191' then code = code:sub(4) end
+    if code:find(cp1251Marker, 1, true) then return code end
+    local out, i = {}, 1
+    while i <= #code do
+        local b = code:byte(i)
+        if b < 128 then
+            local j = i + 1
+            while j <= #code and code:byte(j) < 128 do j = j + 1 end
+            out[#out + 1] = code:sub(i, j - 1)
+            i = j
+        else
+            local n = (b >= 194 and b <= 223) and 2
+                or ((b >= 224 and b <= 239) and 3 or 0)
+            if n == 0 then return nil end
+            local mapped = utf8ToByte[code:sub(i, i + n - 1)]
+            if not mapped then return nil end
+            out[#out + 1] = mapped
+            i = i + n
+        end
+    end
+    local converted = table.concat(out)
+    if not converted:find(cp1251Marker, 1, true) then return nil end
+    return converted
+end
+
 local function update()
     if REPO:find('YOUR_GITHUB_NICK', 1, true) then
-        say('ÃÃ¥ Ã³ÃªÃ Ã§Ã Ã­ Ã°Ã¥Ã¯Ã®Ã§Ã¨Ã²Ã®Ã°Ã¨Ã© Ã¢ zoopark_updater.lua')
+        say('Íå óêàçàí ðåïîçèòîðèé â zoopark_updater.lua')
         return
     end
 
@@ -63,67 +115,63 @@ local function update()
     local tmpDir = dir .. '\\config'
     if not doesDirectoryExist(tmpDir) then createDirectory(tmpDir) end
 
-    say('ÃÃ°Ã®Ã¢Ã¥Ã°Ã¿Ã¾ Ã®Ã¡Ã­Ã®Ã¢Ã«Ã¥Ã­Ã¨Ã¿...')
+    say('Ïðîâåðÿþ îáíîâëåíèÿ...')
     local manifestPath = tmpDir .. '\\zoopark_version.tmp'
     if not download(base .. 'version.json' .. stamp, manifestPath) then
-        say('ÃÃ¥ Ã³Ã¤Ã Ã«Ã®Ã±Ã¼ Ã¯Ã®Ã¤ÃªÃ«Ã¾Ã·Ã¨Ã²Ã¼Ã±Ã¿ Ãª GitHub')
+        say('Íå óäàëîñü ïîäêëþ÷èòüñÿ ê GitHub')
         return
     end
     local raw = readFile(manifestPath)
     os.remove(manifestPath)
     local ok, data = pcall(decodeJson, raw or '')
     if not ok or type(data) ~= 'table' or not data.version then
-        say('Ã‚ Ã°Ã¥Ã¯Ã®Ã§Ã¨Ã²Ã®Ã°Ã¨Ã¨ Ã¯Ã®Ã¢Ã°Ã¥Ã¦Ã¤Â¸Ã­ Ã´Ã Ã©Ã« version.json')
+        say('Â ðåïîçèòîðèè ïîâðåæä¸í ôàéë version.json')
         return
     end
 
     if not newer(data.version, current) then
-        say('Ã“ Ã¢Ã Ã± Ã¯Ã®Ã±Ã«Ã¥Ã¤Ã­Ã¿Ã¿ Ã¢Ã¥Ã°Ã±Ã¨Ã¿ (' .. current .. ')')
+        say('Ó âàñ ïîñëåäíÿÿ âåðñèÿ (' .. current .. ')')
         return
     end
 
-    say('ÃÃ Ã©Ã¤Ã¥Ã­Ã  Ã­Ã®Ã¢Ã Ã¿ Ã¢Ã¥Ã°Ã±Ã¨Ã¿ ' .. tostring(data.version) .. ', Ã±ÃªÃ Ã·Ã¨Ã¢Ã Ã¾...')
+    say('Íàéäåíà íîâàÿ âåðñèÿ ' .. tostring(data.version) .. ', ñêà÷èâàþ...')
     local newPath = tmpDir .. '\\zoopark_update.tmp'
     if not download(base .. 'zoopark.lua' .. stamp, newPath) then
-        say('ÃÃ¥ Ã³Ã¤Ã Ã«Ã®Ã±Ã¼ Ã±ÃªÃ Ã·Ã Ã²Ã¼ Ã®Ã¡Ã­Ã®Ã¢Ã«Ã¥Ã­Ã¨Ã¥')
+        say('Íå óäàëîñü ñêà÷àòü îáíîâëåíèå')
         return
     end
     local code = readFile(newPath) or ''
     os.remove(newPath)
 
-    -- the file must be complete, valid Lua and carry the announced version
-    if #code < 50000 or not loadstring(code)
-        or not code:find("\nversion = '" .. tostring(data.version) .. "'", 1, true) then
-        say('Ã”Ã Ã©Ã« Ã®Ã¡Ã­Ã®Ã¢Ã«Ã¥Ã­Ã¨Ã¿ Ã¯Ã®Ã¢Ã°Ã¥Ã¦Ã¤Â¸Ã­, Ã®Ã¡Ã­Ã®Ã¢Ã«Ã¥Ã­Ã¨Ã¥ Ã¯Ã°Ã®Ã¯Ã³Ã¹Ã¥Ã­Ã®')
-        return
-    end
-    -- the marker line is written in cp1251; if the repository copy was saved as UTF-8 it is not found
-    if not code:find('\239\240\238\226\229\240\234\224', 1, true) then
-        say('Ã”Ã Ã©Ã« Ã­Ã  GitHub Ã¢ Ã­Ã¥Ã¢Ã¥Ã°Ã­Ã®Ã© ÃªÃ®Ã¤Ã¨Ã°Ã®Ã¢ÃªÃ¥, Ã®Ã¡Ã­Ã®Ã¢Ã«Ã¥Ã­Ã¨Ã¥ Ã¯Ã°Ã®Ã¯Ã³Ã¹Ã¥Ã­Ã®')
+    code = normalizeEncoding(code)
+    if not code then
+        say('Ôàéë íà GitHub â íåâåðíîé êîäèðîâêå, îáíîâëåíèå ïðîïóùåíî')
         return
     end
 
-    if old then
-        local bak = io.open(target .. '.bak', 'wb')
-        if bak then bak:write(old) bak:close() end
+    if #code < 50000 or not loadstring(code)
+        or not code:find("\nversion = '" .. tostring(data.version) .. "'", 1, true) then
+        say('Ôàéë îáíîâëåíèÿ ïîâðåæä¸í, îáíîâëåíèå ïðîïóùåíî')
+        return
     end
+
     local out = io.open(target, 'wb')
     if not out then
-        say('ÃÃ¥ Ã³Ã¤Ã Ã«Ã®Ã±Ã¼ Ã§Ã Ã¯Ã¨Ã±Ã Ã²Ã¼ zoopark.lua')
+        say('Íå óäàëîñü çàïèñàòü zoopark.lua')
         return
     end
     local wrote = out:write(code)
-    out:close()
-    if not wrote then
+    local closed = out:close()
+    if not wrote or not closed then
         if old then
             local back = io.open(target, 'wb')
             if back then back:write(old) back:close() end
         end
-        say('ÃÃ¥ Ã³Ã¤Ã Ã«Ã®Ã±Ã¼ Ã§Ã Ã¯Ã¨Ã±Ã Ã²Ã¼ Ã´Ã Ã©Ã«, Ã¢Ã®Ã§Ã¢Ã°Ã Ã¹Ã¥Ã­Ã  Ã¯Ã°Ã®Ã¸Ã«Ã Ã¿ Ã¢Ã¥Ã°Ã±Ã¨Ã¿')
+        say('Íå óäàëîñü çàïèñàòü ôàéë, âîçâðàùåíà ïðîøëàÿ âåðñèÿ')
         return
     end
 
-    say('Ã‘ÃªÃ°Ã¨Ã¯Ã² Ã®Ã¡Ã­Ã®Ã¢Ã«Â¸Ã­ Ã¤Ã® Ã¢Ã¥Ã°Ã±Ã¨Ã¨ ' .. tostring(data.version) .. ', Ã¯Ã¥Ã°Ã¥Ã§Ã Ã£Ã°Ã³Ã¦Ã Ã¾ zoopark...')
+    say('Ñêðèïò îáíîâë¸í äî âåðñèè ' .. tostring(data.version) .. ', ïåðåçàãðóæàþ zoopark...')
     wait(1000)
     local reloaded = false
     for _, sc in ipairs(script.list()) do
