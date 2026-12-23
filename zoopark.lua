@@ -1,5 +1,5 @@
 local author = 'trapa'
--- проверка кодировки файла (не менять)
+
 local ev = require('lib.samp.events')
 local imgui = require('mimgui')
 local ia = require('ADDONS')
@@ -19,8 +19,8 @@ local wm = require 'windows.message'
 local new, str, sizeof = imgui.new, ffi.string, ffi.sizeof
 local imgLogo = nil
 
-version = '1.7'
-version_n = 1.7
+version = '1.8'
+version_n = 1.8
 
 
 textures = {
@@ -223,6 +223,7 @@ local config = inicfg.load({
         fastmap = false,
         fastmapkey = '[77]',
     },
+    dialogs = { old = false, migrated = false },
     customization = {
         recolor = false,
     },
@@ -767,7 +768,7 @@ function setWp(x, y, z)
     wpCar = nil
 end
 
--- лок на свою тачку: пока активен, сесть можно только в нее
+
 carLock = { id = nil, wasOut = false, saved = {} }
 
 function carLockOff()
@@ -777,12 +778,12 @@ function carLockOff()
     carLock.saved, carLock.id, carLock.wasOut = {}, nil, false
 end
 
--- точка посадки: у водительской двери, у автобусов спереди справа
+
 local function doorKey(model)
     return tostring(model) .. (wpSide == 'p' and 'p' or '')
 end
 
--- мото и летающий транспорт (метка где вышел): спрашиваем игру, плюс тип из памяти и ширина модели
+
 local bikeModels = {}
 for _, m in ipairs({448, 461, 462, 463, 468, 471, 481, 509, 510, 521, 522, 523, 581, 586}) do
     bikeModels[m] = true
@@ -810,7 +811,7 @@ local function doorOffset(model, exitOnly)
     return x, 0.0
 end
 
--- смещение игрока относительно транспорта (вправо, вперед)
+
 local function playerOffset(car)
     local cx, cy = getCarCoordinates(car)
     local px, py = getCharCoordinates(PLAYER_PED)
@@ -825,12 +826,12 @@ local function wpCarHandle()
     if ok and doesVehicleExist(car) then return car end
 end
 
--- точка едет вместе с машиной; если машина не прогружена, остается последняя
+
 function updateDoorWp()
     local car = hasWp and wpCarHandle()
     if not car then return end
     local x, y = doorOffset(getCarModel(car), useExitPoint(car))
-    -- летающий транспорт без ручной точки: там, где вышел
+    
     if not x then
         if not wpExit then return end
         x, y = wpExit.x, wpExit.y
@@ -838,7 +839,7 @@ function updateDoorWp()
     wpX, wpY, wpZ = getOffsetFromCarInWorldCoords(car, x, y, 0.0)
 end
 
--- ручная поправка: встать где удобно садиться и запомнить для этой модели
+
 function saveDoorPoint()
     local car = wpCarHandle()
     if not car or isCharInAnyCar(PLAYER_PED) then
@@ -856,7 +857,7 @@ function saveDoorPoint()
     msg('Точка посадки для этой модели сохранена.', 'good')
 end
 
--- удаляет все сохраненные точки посадки и снимает текущую метку
+
 function resetDoorPoints()
     config.doorpts = {}
     inicfg.save(config, 'zoopark')
@@ -888,7 +889,7 @@ function carLockSet()
     if not ok then return msg('Не удалось определить машину.', 'bad') end
     wpCar, wpState.wasOut = id, false
     wpAir = isCharInAnyHeli(PLAYER_PED) or isCharInAnyPlane(PLAYER_PED) or isCharOnAnyBike(PLAYER_PED)
-    -- сторона: по месту в салоне или с какого бока стоим
+    
     if isCharInAnyCar(PLAYER_PED) then
         wpSide = getDriverOfCar(car) == PLAYER_PED and 'd' or 'p'
     else
@@ -917,7 +918,7 @@ function tickCarLock()
         current = ok and id or nil
     end
     if current == carLock.id then
-        -- вышел и снова сел в свою: лок больше не нужен
+        
         if carLock.wasOut then carLockOff() end
         return
     end
@@ -934,7 +935,7 @@ function tickCarLock()
     end
 end
 
--- страховка: если игра все же начала посадку в чужую машину
+
 function ev.onSendEnterVehicle(vehicleId, passenger)
     if carLock.id and vehicleId ~= carLock.id then
         lua_thread.create(function()
@@ -997,7 +998,7 @@ function updateWp()
             return
         end
         wpState.wasOut = true
-        -- первый кадр пешком после выхода: запоминаем место
+        
         local car = not wpExit and not isCharInAnyCar(PLAYER_PED) and wpCarHandle()
         if car and useExitPoint(car) then
             local x, y = playerOffset(car)
@@ -1006,7 +1007,7 @@ function updateWp()
     end
     updateDoorWp()
 
-    -- метка пропадает, когда отошел от нее дальше 10 м и вернулся
+    
     local d2 = math.sqrt((px - wpX)^2 + (py - wpY)^2)
     if d2 > 10.0 then
         wpState.left = true
@@ -1287,7 +1288,7 @@ end
 function initResources()
     loadCustomFonts()
     textures.map    = loadResTexture(doesFileExist(resPath('map_round.png')) and 'map_round.png' or 'map.png')
-    -- marker and arrow are drawn by code now, only the map is a texture
+    
     renderTimeFont  = renderCreateFont(config.additional.timeFont, config.additional.timeSize, config.additional.timeStyle)
     updateAnotherFont()
     updatePlusChatFont()
@@ -1829,10 +1830,10 @@ function imgui.Theme()
     imgui.GetStyle().FrameBorderSize = 1
     imgui.GetStyle().TabBorderSize = 1
 
-    imgui.GetStyle().WindowRounding = 12
+    imgui.GetStyle().WindowRounding = 5
     imgui.GetStyle().ChildRounding = 0
     imgui.GetStyle().FrameRounding = 8
-    imgui.GetStyle().PopupRounding = 10
+    imgui.GetStyle().PopupRounding = 5
     imgui.GetStyle().ScrollbarRounding = 5
     imgui.GetStyle().GrabRounding = 8
     imgui.GetStyle().TabRounding = 8
@@ -2072,12 +2073,6 @@ local newFrame = imgui.OnFrame(
             imgui.ColorConvertFloat4ToU32(argbToVec4(config.theme.SidebarLine)), 1.0
         )
 
-        dl:AddRectFilled(
-            imgui.ImVec2(imgui.GetWindowPos().x + 197, imgui.GetWindowPos().y - 2),
-            imgui.ImVec2(imgui.GetWindowPos().x + imgui.GetWindowWidth() + 1, imgui.GetWindowPos().y + imgui.GetWindowHeight() - 2),
-            imgui.ColorConvertFloat4ToU32(imgui.GetStyle().Colors[imgui.Col.WindowBg])
-        )
-
         imgui.SameLine()
         imgui.SetCursorPosX(200)
         imgui.PushStyleColor(imgui.Col.ChildBg, imgui.ImVec4(0, 0, 0, 0))
@@ -2240,7 +2235,7 @@ local newFrame = imgui.OnFrame(
             elseif active_tab == 4 then
                 SEP_LAST_COLUMN = 290
                 imgui.SetCursorPosX(5)
-                imgui.Text(u8"фактура трахнута трапой")
+                imgui.Text(u8"zoopark by trapa")
                 if imgui.IsItemHovered() and imgui.IsMouseDoubleClicked(0) then capFilterSettings = true end
                 imgui.Dummy(imgui.ImVec2(0, 2))
                 imgui.Separator()
@@ -2250,12 +2245,11 @@ local newFrame = imgui.OnFrame(
                 if imgui.Button(faicons('arrows_rotate') .. u8'  Проверить обновления') then
                     zpCheckUpdate()
                 end
-                tabSeparator(true)
-                imgui.Text(u8'Информация по вводу капчи:')
-                imgui.Text(u8'Всего капч введено: '..config.captcha.vcode + config.captcha.ncode)
-                imgui.Text(u8'Верных кодов: '..config.captcha.vcode)
-                imgui.Text(u8'Неверных кодов: '..config.captcha.ncode)
-                imgui.Text(u8'Рекорд ввода капчи: '..config.captcha.record)
+                imgui.Dummy(imgui.ImVec2(0, 2))
+                imgui.AlignTextToFramePadding()
+                imgui.Text(u8('Диалоги: ' .. zpDialogs.label()))
+                imgui.SameLine()
+                if imgui.Button(u8'Переключить') then zpDialogs.toggle() end
                 tabSeparator(true)
                 imgui.SetCursorPosX(5)
                 local buttonsRowY = imgui.GetCursorPosY()
@@ -2967,6 +2961,7 @@ function main()
 
     initResources()
     initHotkeys()
+    zpDialogs.init()
 
     lua_thread.create(para.loop)
     lua_thread.create(autoExitLoop)
@@ -3006,6 +3001,10 @@ function main()
             consumeWindowMessage(true, true)
         end
         if var_msg == wm.WM_KEYDOWN or var_msg == wm.WM_SYSKEYDOWN then
+            if (wparam == vkeys.VK_ESCAPE or wparam == vkeys.VK_TAB) and not renderWindow[0]
+                and bit.band(lparam, 0x40000000) == 0 then
+                zpDialogs.onMenuKey()
+            end
             if wparam == vkeys.VK_F2 then
                 nickname    = getSelfName()
                 server_city = parseServer()
@@ -3049,6 +3048,7 @@ function main()
         wait(0)
         getTime = os.time() + servernoe
 
+        zpDialogs.tick()
         tickCarDoors()
         tickQuickmap()
         tickFastmap()
@@ -3132,6 +3132,7 @@ function ev.onShowDialog(id, style, title, b1, b2, text)
 		datetime = {year = god,month = mesyac,day = chislo,hour = chas,min = minuti,sec = sekundi}
 		servernoe = tostring(os.time(datetime)) - os.time()
 	end
+    return zpDialogs.convert(id, style, title, b1, b2, text)
 end
 
 function ev.onSendDialogResponse(id, but, lis, input)
@@ -3198,7 +3199,17 @@ end
 
 function ev.onSendClientJoin(Ver, mod, nick, response, authKey, clientver, unk)
 	pcall(wpResetState)
+    zpDialogs.onJoin()
 	if clientver == 'Arizona PC' then isLauncherActive = true end
+end
+
+function ev.onInitGame()
+    zpDialogs.onJoin()
+end
+
+
+function ev.onTogglePlayerControllable(controllable)
+    zpDialogs.onControllable(controllable)
 end
 
 function ev.onServerMessage(color, text)
@@ -3554,6 +3565,7 @@ end
 
 function onScriptTerminate(script, quitGame)
     if script == thisScript() then
+        zpDialogs.stop(quitGame)
         inicfg.save(config, "zoopark")
     end
     if resetConfig then 
@@ -3707,7 +3719,7 @@ function autoExitArm(source)
     print('[zoopark] autoexit armed (' .. source .. ')')
 end
 
--- the server sends a dialog when a house or business permit is bought
+
 function autoExitOnDialog(title, text)
     if not config.additional.autoExit then return end
     local t = tostring(title or ''):gsub('{%x%x%x%x%x%x}', '')
@@ -3716,6 +3728,890 @@ function autoExitOnDialog(title, text)
         and x:find('Вы успешно приобрели разрешение', 1, true) then
         autoExitArm('dialog')
     end
+end
+
+
+zpDialogs = { old = nil, conflict = false }
+do
+
+
+
+
+local function createNativeCursor()
+    local ffi = require('ffi')
+    local bit = require('bit')
+    local api = {}
+    local M = {installed=false, enabled=true, serverFrozen=false}
+    local S = {keyboardOwned=false, mouseShown=nil, dragging=nil, lastLeft=false}
+    local KEY = 0x541DF5
+    local MOUSE = 0x746ED0
+    local MOUSE_CALL_ADDR, MOUSE_TEST_ADDR = 0x53F417, 0x53F41F
+    local MOUSE_CALL, MOUSE_LOCK = string.char(0xE8,0xB4,0x7A,0x20,0), string.rep(string.char(0x90),5)
+    local MOUSE_TEST, MOUSE_TEST_LOCK = string.char(0x85,0xC0,0x0F,0x8C), string.char(0x33,0xC0,0x0F,0x84)
+    local MODE_HEAD = string.char(0x55,0x8B,0xEC,0x8B,0x45,0x08)
+    local KEY_CALL = string.char(0xE8,0x46,0xF3,0xFE,0xFF)
+    local KEY_LOCK = string.rep(string.char(0x90),5)
+    local MOUSE_HEAD = string.char(0xA1,0x54,0x70,0xC1,0x00)
+    local function hex(h) return (h:gsub('%x%x',function(v) return string.char(tonumber(v,16)) end)) end
+    local function log(s) print('[Native CursorPatch] '..tostring(s)) end
+    local function address(p) return tonumber(ffi.cast('uintptr_t',p)) end
+    local function ptr(a) return ffi.cast('void*',a) end
+    local function le(v)
+        v=v%4294967296
+        return string.char(v%256,math.floor(v/256)%256,math.floor(v/65536)%256,math.floor(v/16777216)%256)
+    end
+    local function jmp(from,to) return string.char(0xE9)..le(to-from-5) end
+    local function declare(s) pcall(ffi.cdef,s) end
+    local function setupAPI()
+        if not ffi.abi('32bit') or ffi.os~='Windows' then error('Windows x86 required') end
+        declare('void* __stdcall GetModuleHandleA(const char*);')
+        declare('void* __stdcall VirtualAlloc(void*, size_t, unsigned long, unsigned long);')
+        declare('int __stdcall VirtualFree(void*, size_t, unsigned long);')
+        declare('int __stdcall VirtualProtect(void*, size_t, unsigned long, unsigned long*);')
+        declare('size_t __stdcall VirtualQuery(const void*, void*, size_t);')
+        declare('void* __stdcall GetCurrentProcess(void);')
+        declare('unsigned long __stdcall GetCurrentProcessId(void);')
+        declare('int __stdcall FlushInstructionCache(void*, const void*, size_t);')
+        declare('void* __stdcall GetForegroundWindow(void);')
+        declare('unsigned long __stdcall GetWindowThreadProcessId(void*, unsigned long*);')
+        declare('short __stdcall GetAsyncKeyState(int);')
+        declare('int __stdcall GetCursorPos(void*);')
+        declare('int __stdcall SetCursorPos(int,int);')
+        declare('int __stdcall ScreenToClient(void*,void*);')
+        declare([[typedef struct { void* base; void* allocation; uint32_t allocationProtect;
+          size_t regionSize; uint32_t state; uint32_t protect; uint32_t kind; } ZCP_MBI;]])
+        local k,u=ffi.load('kernel32'),ffi.load('user32')
+        local function bind(lib,name,signature) return ffi.cast(signature,lib[name]) end
+        api.module=bind(k,'GetModuleHandleA','void* (__stdcall*)(const char*)')
+        api.alloc=bind(k,'VirtualAlloc','void* (__stdcall*)(void*,size_t,uint32_t,uint32_t)')
+        api.free=bind(k,'VirtualFree','int (__stdcall*)(void*,size_t,uint32_t)')
+        api.protect=bind(k,'VirtualProtect','int (__stdcall*)(void*,size_t,uint32_t,uint32_t*)')
+        api.query=bind(k,'VirtualQuery','size_t (__stdcall*)(const void*,void*,size_t)')
+        api.process=bind(k,'GetCurrentProcess','void* (__stdcall*)(void)')
+        api.pid=bind(k,'GetCurrentProcessId','uint32_t (__stdcall*)(void)')
+        api.flush=bind(k,'FlushInstructionCache','int (__stdcall*)(void*,const void*,size_t)')
+        api.window=bind(u,'GetForegroundWindow','void* (__stdcall*)(void)')
+        api.windowPid=bind(u,'GetWindowThreadProcessId','uint32_t (__stdcall*)(void*,uint32_t*)')
+        api.key=bind(u,'GetAsyncKeyState','int16_t (__stdcall*)(int)')
+        api.getMouse=bind(u,'GetCursorPos','int (__stdcall*)(void*)')
+        api.setMouse=bind(u,'SetCursorPos','int (__stdcall*)(int,int)')
+        api.toClient=bind(u,'ScreenToClient','int (__stdcall*)(void*,void*)')
+        
+        S.kernel,S.user=k,u
+        S.info=ffi.new('ZCP_MBI[1]')
+        S.protection=ffi.new('uint32_t[1]')
+        S.point=ffi.new('int32_t[2]')
+        S.pid=ffi.new('uint32_t[1]')
+    end
+    local function region(a,n,write)
+        if not a or a<0x10000 or a+n>0x100000000 then return false end
+        if api.query(ptr(a),S.info,ffi.sizeof(S.info))==0 then return false end
+        local m=S.info[0]
+        local p=tonumber(m.protect)
+        if tonumber(m.state)~=0x1000 or bit.band(p,0x101)~=0 then return false end
+        if address(m.base)+tonumber(m.regionSize)<a+n then return false end
+        if write and bit.band(p,0xff)~=0x04 and bit.band(p,0xff)~=0x08
+            and bit.band(p,0xff)~=0x40 and bit.band(p,0xff)~=0x80 then return false end
+        return true
+    end
+    local function bytes(a,n)
+        if not region(a,n,false) then return nil end
+        return ffi.string(ffi.cast('const char*',a),n)
+    end
+    local function uint(a)
+        if not region(a,4,false) then return nil end
+        return tonumber(ffi.cast('const uint32_t*',a)[0])
+    end
+    local function int(a)
+        if not region(a,4,false) then return nil end
+        return tonumber(ffi.cast('const int32_t*',a)[0])
+    end
+    local function byte(a)
+        if not region(a,1,false) then return nil end
+        return tonumber(ffi.cast('const uint8_t*',a)[0])
+    end
+    local function setInt(a,v)
+        if not region(a,4,true) then return false end
+        ffi.cast('int32_t*',a)[0]=v
+        return true
+    end
+    local function writeCode(a,expected,replacement)
+        if #expected~=#replacement or bytes(a,#expected)~=expected then return false,'unexpected bytes' end
+        if api.protect(ptr(a),#replacement,0x40,S.protection)==0 then return false,'VirtualProtect failed' end
+        local old=tonumber(S.protection[0])
+        local ok,err=pcall(ffi.copy,ptr(a),replacement,#replacement)
+        local restored=api.protect(ptr(a),#replacement,old,S.protection)~=0
+        api.flush(api.process(),ptr(a),#replacement)
+        if not ok then return false,tostring(err) end
+        if not restored then log('Could not restore original page protection') end
+        return bytes(a,#replacement)==replacement
+    end
+    local function focus()
+        local w=api.window()
+        if w==nil then return nil end
+        api.windowPid(w,S.pid)
+        return tonumber(S.pid[0])==tonumber(api.pid()) and w or nil
+    end
+    local function pe(base,entry,stamp,imageSize)
+        if bytes(base,2)~='MZ' then return false end
+        local offset=uint(base+0x3c)
+        if not offset or offset>0x1000 then return false end
+        local h=base+offset
+        return bytes(h,4)=='PE\0\0' and bytes(h+4,2)==hex('4c01')
+            and uint(h+8)==stamp and uint(h+0x28)==entry and uint(h+0x50)==imageSize
+    end
+    local function matches(a,h) return bytes(a,#h/2)==hex(h) end
+    local function verifyBuild()
+        local sa=api.module(nil)
+        local samp=api.module('samp.dll')
+        if sa==nil or samp==nil then return false,'game modules not loaded' end
+        S.base=address(samp)
+        if address(sa)~=0x400000 or not pe(0x400000,0x424570,0x437101ca,0x1177000) then
+            return false,'GTA SA executable differs from supplied build'
+        end
+        if not pe(S.base,0xCC4D0,0x5c0b4243,0x27E000) then
+            return false,'SA-MP executable differs from supplied R3 build'
+        end
+        if not matches(S.base+0x9ffe0,'558bec8b450883f80256578bf1756f') then
+            return false,'SA-MP cursor function already modified (remove old ASI)'
+        end
+        if not matches(KEY-5,'b99801b700') or not matches(KEY+5,'b99801b700e89cf6feff') then
+            return false,'GTA keyboard code differs'
+        end
+        local k=bytes(KEY,5)
+        if k~=KEY_CALL and k~=KEY_LOCK then return false,'GTA keyboard call already modified' end
+        if not matches(MOUSE,'a15470c1008b481c85c97506b801000000c3') then
+            return false,'mouse function already modified (remove old ASI)'
+        end
+        local mc,mt=bytes(MOUSE_CALL_ADDR,5),bytes(MOUSE_TEST_ADDR,4)
+        if (mc~=MOUSE_CALL and mc~=MOUSE_LOCK) or (mt~=MOUSE_TEST and mt~=MOUSE_TEST_LOCK) then
+            return false,'GTA mouse update code already modified'
+        end
+        return true
+    end
+    local function cefActive()
+        if not S.cefQuery and not S.cefTried then
+            S.cefTried=true
+            if api.module('vorbisFile.dll')~=nil then
+                local ok,lib,fn=pcall(function()
+                    declare('uint8_t __cdecl IsCefMenuActive(void);')
+                    local d=ffi.load('vorbisFile.dll')
+                    return d,d.IsCefMenuActive
+                end)
+                if ok then S.cefLib,S.cefQuery=lib,fn end
+            end
+        end
+        if not S.cefQuery then return false end
+        local ok,v=pcall(S.cefQuery)
+        return ok and tonumber(v)==1
+    end
+    local function nativeDialog()
+        return sampIsDialogActive()
+    end
+    local function dialogInfo()
+        local d=uint(S.base+0x26E898)
+        if not d or d==0 or not region(d,0x34,false) then return nil end
+        if uint(d+0x28)~=1 then return nil end
+        local style=int(d+0x2c)
+        if not style or style<0 or style>5 then return nil end
+        return d,style
+    end
+    local function typing()
+        if sampIsChatInputActive() or isSampfuncsConsoleActive() then return true end
+        if not nativeDialog() then return false end
+        local d,style=dialogInfo()
+        if not d then return true end
+        if style==1 or style==3 then
+            
+            local edit=uint(d+0x24)
+            if not edit or edit==0 then return true end
+            local f=byte(edit+6)
+            return f==nil or f~=0
+        end
+        return false
+    end
+    local function cursorVisible(visible)
+        if S.mouseShown==visible then return end
+        local d=uint(S.base+0x26E888)
+        if not d or d==0 then return end
+        local tablePtr=uint(d)
+        local fn=tablePtr and uint(tablePtr+0x30)
+        if not fn or fn==0 or not region(fn,1,false) then return end
+        local show=ffi.cast('int (__stdcall*)(void*,int)',fn)
+        show(ptr(d),visible and 1 or 0)
+        S.mouseShown=visible
+    end
+    local function restoreKeyboard(keepStockLock)
+        if S.keyboardOwned then
+            S.keyboardOwned=false
+            if keepStockLock and bytes(KEY,5)==KEY_CALL then
+                writeCode(KEY,KEY_CALL,KEY_LOCK)
+            end
+        end
+    end
+    local function stockLockForText()
+        if not isSampAvailable() then return false end
+        local m=sampGetCursorMode()
+        return (m==1 or m==2) and (nativeDialog() or sampIsChatInputActive())
+    end
+    local function restoreMouseCode(keepStockLock)
+        if S.mouseCallOwned then
+            S.mouseCallOwned=false
+            if keepStockLock and bytes(MOUSE_CALL_ADDR,5)==MOUSE_CALL then
+                writeCode(MOUSE_CALL_ADDR,MOUSE_CALL,MOUSE_LOCK)
+            end
+        end
+        if S.mouseTestOwned then
+            S.mouseTestOwned=false
+            if keepStockLock and bytes(MOUSE_TEST_ADDR,4)==MOUSE_TEST then
+                writeCode(MOUSE_TEST_ADDR,MOUSE_TEST,MOUSE_TEST_LOCK)
+            end
+        end
+    end
+    local function release()
+        if S.flags then S.flags[0]=0; S.flags[1]=0 end
+        if S.keyboardOwned then restoreKeyboard(stockLockForText() and not cefActive()) end
+        if S.mouseCallOwned or S.mouseTestOwned then
+            local m=isSampAvailable() and sampGetCursorMode() or -1
+            restoreMouseCode((m==2 or m==3) and (nativeDialog() or sampIsScoreboardOpen()) and not cefActive())
+        end
+        if S.mouseShown==false and isSampAvailable() and (nativeDialog() or sampIsScoreboardOpen())
+            and not cefActive() then pcall(cursorVisible,true) end
+        S.mouseShown=nil
+        S.dragging=nil
+        S.lastLeft=false
+    end
+    local function drag(w)
+        local left=bit.band(tonumber(api.key(1)),0x8000)~=0
+        local newPress=left and not S.lastLeft
+        S.lastLeft=left
+        if not left or not nativeDialog() or (S.flags and S.flags[1]~=0) then
+            S.dragging=nil; return
+        end
+        local d=dialogInfo()
+        if not d then S.dragging=nil; return end
+        local panel=uint(d+0x1c)
+        if not panel or panel==0 or not region(panel+0x116,20,true) or not region(d+4,8,true) then
+            S.dragging=nil; return
+        end
+        if api.getMouse(S.point)==0 or api.toClient(w,S.point)==0 then return end
+        local x,y=tonumber(S.point[0]),tonumber(S.point[1])
+        local px,py=int(panel+0x116),int(panel+0x11a)
+        local width,caption=int(panel+0x11e),int(panel+0x126)
+        if not px or not py or not width or not caption or width<=0 or width>16384
+            or caption<=0 or caption>256 then S.dragging=nil; return end
+        if S.dragging and S.dragging.dialog~=d then S.dragging=nil end
+        if not S.dragging and newPress and x>=px and x<px+width and y>=py and y<py+caption then
+            S.dragging={dialog=d,ox=x-px,oy=y-py}
+        end
+        if S.dragging then
+            local nx,ny=x-S.dragging.ox,y-S.dragging.oy
+            setInt(d+4,nx); setInt(d+8,ny)
+            setInt(panel+0x116,nx); setInt(panel+0x11a,ny)
+        end
+    end
+    local mouseTemplate=hex('ff742404b811111111ffd083c404833d2222222200747885c0787450568b74240c85f67468f6460d807448833d3333333300751c6844444444b866666666ffd085c0742fc7053333333301000000eb13ff3555555555ff3544444444b877777777ffd0c7460c00000000c7461000000000eb1ac705333333330000000031c0890689460489460889460c8946105e58c3')
+    
+    
+    
+    local function makeMouseCode(tramp,data)
+        local values={tramp,data,data+4,data+8,data+12,address(api.getMouse),address(api.setMouse)}
+        local out,pos={},1
+        while pos<=#mouseTemplate do
+            local mark=mouseTemplate:byte(pos)
+            local i=mark/17
+            if i>=1 and i<=7 and i==math.floor(i)
+                and mouseTemplate:sub(pos,pos+3)==string.rep(string.char(mark),4) then
+                out[#out+1]=le(values[i]); pos=pos+4
+            else
+                out[#out+1]=mouseTemplate:sub(pos,pos); pos=pos+1
+            end
+        end
+        return table.concat(out)
+    end
+    local modeTemplate=hex("833d2222222200742a8b44240483f802741b83f8037416c7052222222200000000c7053333333300000000eb06894161c208005589e58b45086888888888c3")
+    local function makeModeCode(data,resume)
+        local values={[2]=data,[3]=data+4,[8]=resume}
+        local out,pos={},1
+        while pos<=#modeTemplate do
+            local mark=modeTemplate:byte(pos)
+            local i=mark/17
+            if values[i] and modeTemplate:sub(pos,pos+3)==string.rep(string.char(mark),4) then
+                out[#out+1]=le(values[i]); pos=pos+4
+            else
+                out[#out+1]=modeTemplate:sub(pos,pos); pos=pos+1
+            end
+        end
+        return table.concat(out)
+    end
+    local function cleanupHooks()
+        if S.flags then S.flags[0]=0; S.flags[1]=0 end
+        local function undo(a,head,patch)
+            if not patch then return true end
+            local current=bytes(a,#head)
+            if current==head then return true end
+            if current==patch then return writeCode(a,patch,head) end
+            return false
+        end
+        local mouseOK=undo(MOUSE,MOUSE_HEAD,S.jump)
+        local modeOK=undo(S.modeAddr,MODE_HEAD,S.modeJump)
+        if mouseOK and modeOK then
+            if S.code~=nil then api.free(S.code,0,0x8000) end
+            if S.data~=nil then api.free(S.data,0,0x8000) end
+            S.code,S.data,S.flags,S.jump,S.modeJump=nil,nil,nil,nil,nil
+            return true
+        end
+        log('External hook detected; allocation left inactive for safety.')
+        return false
+    end
+    function M.install()
+        if M.installed then return true end
+        if S.code~=nil then return false,'Previous hooks could not be restored; restart game' end
+        local ok,err=pcall(function()
+            setupAPI()
+            local valid,reason=verifyBuild()
+            if not valid then error(reason) end
+            S.data=api.alloc(nil,4096,0x3000,0x04)
+            if S.data==nil then error('flag allocation failed') end
+            S.flags=ffi.cast('uint32_t*',S.data)
+            S.flags[0]=0; S.flags[1]=0
+            S.code=api.alloc(nil,4096,0x3000,0x04)
+            if S.code==nil then error('code allocation failed') end
+            local b=address(S.code)
+            
+            local tramp=MOUSE_HEAD..jmp(b+5,MOUSE+5)
+            local hook=makeMouseCode(b,address(S.data))
+            ffi.copy(ptr(b),tramp,#tramp)
+            ffi.copy(ptr(b+32),hook,#hook)
+            S.modeAddr=S.base+0x9FFE0
+            local modeHook=makeModeCode(address(S.data),S.modeAddr+6)
+            ffi.copy(ptr(b+256),modeHook,#modeHook)
+            if api.protect(S.code,4096,0x20,S.protection)==0 then error('code protection failed') end
+            api.flush(api.process(),S.code,4096)
+            S.jump=jmp(MOUSE,b+32)
+            local written,reason=writeCode(MOUSE,MOUSE_HEAD,S.jump)
+            if not written then error('mouse hook: '..tostring(reason)) end
+            S.modeJump=jmp(S.modeAddr,b+256)..string.char(0x90)
+            written,reason=writeCode(S.modeAddr,MODE_HEAD,S.modeJump)
+            if not written then error('cursor mode hook: '..tostring(reason)) end
+            M.installed=true
+            log('Installed for verified SA-MP 0.3.7-R3. Native key bindings preserved.')
+        end)
+        if not ok then
+            log(err)
+            pcall(cleanupHooks)
+            return false,tostring(err)
+        end
+        return true
+    end
+    function M.tick(allow)
+        if not M.installed then return end
+        local w=focus()
+        local mode=isSampAvailable() and sampGetCursorMode() or -1
+        local native=isSampAvailable() and (nativeDialog() or sampIsScoreboardOpen())
+        local eligible=M.enabled and allow~=false and w and native and (mode==2 or mode==3)
+            and not M.serverFrozen and not isPauseMenuActive() and not cefActive()
+            and not typing()
+        if not eligible then release(); return end
+        local k=bytes(KEY,5)
+        if k==KEY_LOCK then
+            local success,err=writeCode(KEY,KEY_LOCK,KEY_CALL)
+            if not success then error('keyboard update: '..tostring(err)) end
+            S.keyboardOwned=true
+        elseif k~=KEY_CALL then
+            error('keyboard code changed by another module')
+        end
+        local function unlock(addr,stock,locked,owner)
+            local state=bytes(addr,#stock)
+            if state==locked then
+                local ok,err=writeCode(addr,locked,stock)
+                if not ok then error('mouse update: '..tostring(err)) end
+                S[owner]=true
+            elseif state~=stock then
+                error('mouse update changed by another module')
+            end
+        end
+        unlock(MOUSE_CALL_ADDR,MOUSE_CALL,MOUSE_LOCK,'mouseCallOwned')
+        unlock(MOUSE_TEST_ADDR,MOUSE_TEST,MOUSE_TEST_LOCK,'mouseTestOwned')
+        S.flags[0]=1
+        local right=bit.band(tonumber(api.key(2)),0x8000)~=0
+        if not right then S.flags[1]=0 end
+        cursorVisible(S.flags[1]==0)
+        drag(w)
+    end
+    function M.setControllable(v)
+        M.serverFrozen=(v==false or v==0)
+        if M.serverFrozen and M.installed then release() end
+    end
+    function M.reset()
+        if M.installed then release() end
+        M.serverFrozen=false
+    end
+    function M.uninstall()
+        if not M.installed then return end
+        pcall(release)
+        M.installed=false
+        cleanupHooks()
+    end
+    return M
+end
+
+local nativeCursor = createNativeCursor()
+local nativeAttempted = false
+local dll, toggleFn, areEnabledFn
+local pendingCurrencyInfo
+local pendingMode, lastError
+local nextCheck = 0
+local restoreCef = nil
+local applyPending = true
+local menusApplied = false
+local menusRefresh = 0
+local menuErrorLogged = false
+
+
+
+local MENU_JS = [=[
+(() => {
+  const legacy = true;
+  let state = window.__zpLegacyMenus;
+  const hadState = !!state;
+  if (!state) state = window.__zpLegacyMenus = { active: false, original: null, wrapper: null };
+  state.active = legacy;
+  const isScoreboard = name => /score|(?:^|[._-])tab(?:$|[._-])|tab$|tab(?:list|menu|show|hide|toggle|enable)/i.test(name);
+  const emit = (name, value) => {
+    try {
+      if (typeof window.executeEvent === 'function')
+        window.executeEvent(name, JSON.stringify([value]));
+    } catch (_) {}
+  };
+  if (legacy) {
+    if (typeof window.executeEvent === 'function' && window.executeEvent !== state.wrapper) {
+      const original = window.executeEvent;
+      const wrapper = function(evt, ...args) {
+        const name = String(evt).toLowerCase();
+        if (state.active && isScoreboard(name) && /show|toggle|enable/.test(name)
+            && !/disable/.test(name)) return;
+        return original.apply(this, [evt, ...args]);
+      };
+      state.original = original;
+      state.wrapper = wrapper;
+      window.executeEvent = wrapper;
+    }
+    try {
+      if (window.cef && typeof window.cef.HandleGameMenu === 'function')
+        window.cef.HandleGameMenu(false);
+    } catch (_) {}
+    state.restored = false;
+    if (!state.nativeKeys) state.nativeKeys = [];
+    try {
+      if (window.cef) {
+        for (const key in window.cef) {
+          if (isScoreboard(key) && typeof window.cef[key] === 'function') {
+            try {
+              window.cef[key](false);
+              if (!state.nativeKeys.includes(key)) state.nativeKeys.push(key);
+            } catch (_) {}
+          }
+        }
+      }
+    } catch (_) {}
+  } else {
+    if (state.wrapper && window.executeEvent === state.wrapper)
+      window.executeEvent = state.original;
+    state.original = null;
+    state.wrapper = null;
+
+
+    try {
+      if (window.cef && hadState && !state.restored) {
+        const keys = state.nativeKeys || Object.keys(window.cef).filter(isScoreboard);
+        for (const key of keys) {
+          if (typeof window.cef[key] === 'function') {
+            try { window.cef[key](true); } catch (_) {}
+          }
+        }
+        state.nativeKeys = [];
+        state.restored = true;
+      }
+    } catch (_) {}
+  }
+  emit('event.mainMenu.setMainMenuDisabled', legacy);
+  emit('event.scoreboard.setDisabled', legacy);
+  emit('event.scoreboard.setScoreboardDisabled', legacy);
+})();
+]=]
+
+local function applyMenus(oldMode)
+    local code = oldMode and MENU_JS or MENU_JS:gsub('const legacy = true;', 'const legacy = false;', 1)
+    local ok, err = pcall(visualCEF, code, false)
+    if not ok then
+        if not menuErrorLogged then
+            menuErrorLogged = true
+            print('[zoopark] legacy ESC/TAB: ' .. tostring(err))
+        end
+        return false
+    end
+    menusApplied = oldMode
+    menusRefresh = os.time() + 2
+    return true
+end
+
+function zpDialogs.onMenuKey()
+    if zpDialogs.old and not zpDialogs.conflict and not sampIsChatInputActive()
+        and not isSampfuncsConsoleActive() then
+        applyMenus(true)
+    end
+end
+
+local function externalLoaded()
+    local ok, list = pcall(function() return script.list() end)
+    if not ok or type(list) ~= 'table' then return false end
+    for _, sc in pairs(list) do
+        if tostring(sc.filename):lower() == 'oldui.lua' then return true end
+    end
+    return false
+end
+
+local function loadDll()
+    if dll and toggleFn and areEnabledFn then return true end
+    local ok, lib, toggle, enabled = pcall(function()
+        
+        pcall(ffi.cdef, [[
+            void __cdecl ToggleCefDialogs(int enabled);
+            uint8_t __cdecl AreCefDialogsEnabled(void);
+        ]])
+        local path = getGameDirectory() .. '\\vorbisFile.dll'
+        local library
+        if doesFileExist(path) then
+            library = ffi.load(path)
+        else
+            library = ffi.load('vorbisFile.dll')
+        end
+        return library, library.ToggleCefDialogs, library.AreCefDialogsEnabled
+    end)
+    if not ok then
+        lastError = 'DLL: ' .. tostring(lib)
+        return false
+    end
+    dll, toggleFn, areEnabledFn = lib, toggle, enabled
+    lastError = nil
+    return true
+end
+
+local function readState()
+    if not areEnabledFn then return nil end
+    local ok, result = pcall(areEnabledFn)
+    if not ok then
+        lastError = 'AreCefDialogsEnabled: ' .. tostring(result)
+        return nil
+    end
+    
+    if tonumber(result) == 0 then return true end
+    if tonumber(result) == 1 then return false end
+    lastError = 'AreCefDialogsEnabled: ' .. tostring(result)
+    return nil
+end
+
+local function reportError()
+    print('[zoopark] dialog error: ' .. tostring(lastError or 'unknown'))
+    if not dll then
+        msg('Не удалось загрузить vorbisFile.dll (подробности в moonloader.log)', 'bad')
+    else
+        msg('Не удалось переключить диалоги (подробности в moonloader.log)', 'bad')
+    end
+end
+
+local function finishMode(oldMode, save)
+    if not oldMode then pendingCurrencyInfo = nil end
+    applyMenus(oldMode)
+    if save then
+        config.dialogs.old = oldMode
+        config.dialogs.migrated = true
+        inicfg.save(config, 'zoopark')
+        msg('Диалоги: ' .. zpDialogs.label(), 'good')
+    end
+end
+
+local function setMode(oldMode, save)
+    if not loadDll() then return false end
+    local before = readState()
+    if before == nil then return false end
+    zpDialogs.old = before
+    if before == oldMode then
+        finishMode(oldMode, save)
+        return true
+    end
+    local ok, err = pcall(toggleFn, oldMode and 0 or 1)
+    if not ok then
+        lastError = 'ToggleCefDialogs: ' .. tostring(err)
+        return false
+    end
+    if restoreCef == nil then restoreCef = before end
+    
+    pendingMode = { old = oldMode, save = save, deadline = os.time() + 3 }
+    return true
+end
+
+local function verifyMode()
+    if not pendingMode then return end
+    zpDialogs.old = readState()
+    if zpDialogs.old == pendingMode.old then
+        local p = pendingMode
+        pendingMode = nil
+        finishMode(p.old, p.save)
+    elseif os.time() >= pendingMode.deadline then
+        lastError = 'ToggleCefDialogs did not confirm requested mode; actual old=' .. tostring(zpDialogs.old)
+        pendingMode = nil
+        reportError()
+    end
+end
+
+function zpDialogs.onControllable(v)
+    nativeCursor.setControllable(v)
+end
+
+function zpDialogs.label()
+    if zpDialogs.conflict then return 'конфликт oldui.lua' end
+    if pendingMode then return 'переключение...' end
+    if zpDialogs.old == nil then return 'недоступно' end
+    return zpDialogs.old and 'старые (SA-MP)' or 'новые (CEF)'
+end
+
+function zpDialogs.toggle()
+    if pendingMode then return end
+    if zpDialogs.conflict or externalLoaded() then
+        zpDialogs.conflict = true
+        msg('Отключите отдельный oldui.lua и перезагрузите Zoopark', 'bad')
+        return
+    end
+    zpDialogs.conflict = false
+    if not loadDll() then reportError(); return end
+    local actual = readState()
+    if actual == nil then reportError(); return end
+    if sampIsDialogActive() then
+        msg('Сначала закройте открытый диалог', 'bad')
+        return
+    end
+    if not setMode(not actual, true) then reportError(); return end
+    applyPending = false
+end
+
+local function extractNumber(text, key)
+    return tonumber(text:match('"' .. key .. '"%s*:%s*(%-?[%d%.]+)'))
+end
+
+local function closeTimeWidget()
+    local bs = raknetNewBitStream()
+    local ok, err = pcall(function()
+        raknetBitStreamWriteInt8(bs, 220)
+        raknetBitStreamWriteInt8(bs, 0)
+        raknetBitStreamWriteInt8(bs, 27)
+        raknetBitStreamWriteInt8(bs, 64)
+        raknetSendBitStream(bs)
+    end)
+    raknetDeleteBitStream(bs)
+    if not ok then error(err) end
+end
+
+local function setupArizonaEvents()
+    local ok, acef = pcall(require, 'arizona-events')
+    if not ok or type(acef) ~= 'table' then
+        print('[zoopark] arizona-events unavailable; legacy /time cannot be displayed')
+        return
+    end
+    local previous = acef.onArizonaDisplay
+    acef.onArizonaDisplay = function(packet, ...)
+        if previous then
+            local ret = previous(packet, ...)
+            if ret ~= nil then return ret end
+        end
+        local text = packet and packet.text
+        if not zpDialogs.old or zpDialogs.conflict or type(text) ~= 'string' then return end
+
+        
+        local played = tonumber(text:match('"playedHour"%s*:%s*(%d+)'))
+        if played then
+            local applied, err = pcall(function()
+                local serverTime = os.time() + 3 * 3600
+                local t = os.date('!*t', serverTime)
+                printStyledString(
+                    ('~y~%02d %s~n~~w~%02d:%02d~n~ ~g~ Played ~w~%d min.'):format(
+                        t.day, os.date('!%B', serverTime), t.hour, t.min, math.floor(played / 60)),
+                    1500, 2)
+                closeTimeWidget()
+            end)
+            if applied then return false end
+            print('[zoopark] legacy /time: ' .. tostring(err))
+            return
+        end
+
+        if text:find('"minMoney"', 1, true) and text:find('"maxMoney"', 1, true) then
+            pendingCurrencyInfo = {
+                minMoney = extractNumber(text, 'minMoney'),
+                maxMoney = extractNumber(text, 'maxMoney'),
+                money = extractNumber(text, 'money'),
+            }
+            return false
+        end
+    end
+end
+
+function zpDialogs.init()
+    if externalLoaded() then
+        zpDialogs.conflict = true
+        msg('Для встроенных диалогов отключите отдельный oldui.lua', 'bad')
+        return
+    end
+    config.dialogs.movement = nil
+    if not config.dialogs.migrated then
+        local f = io.open(getWorkingDirectory() .. '\\config\\oldui.ini', 'r')
+        if f then
+            local text = '\n' .. f:read('*a')
+            f:close()
+            local value = text:match('[\r\n]%s*dialogs%s*=%s*(%a+)')
+            if value then config.dialogs.old = value:lower() == 'true' end
+        end
+        config.dialogs.migrated = true
+        inicfg.save(config, 'zoopark')
+    end
+    if loadDll() then
+        zpDialogs.old = readState()
+        applyPending = false
+        if not setMode(config.dialogs.old) then reportError() end
+    elseif config.dialogs.old then
+        reportError()
+    end
+    setupArizonaEvents()
+    nextCheck = os.time() + 2
+end
+
+function zpDialogs.onJoin()
+    pendingCurrencyInfo = nil
+    nativeCursor.reset()
+    nativeAttempted = false
+    applyPending = true
+    menusRefresh = os.time() + 2
+    nextCheck = os.time() + 2
+end
+
+function zpDialogs.tick()
+    if pendingMode then verifyMode() end
+    if os.time() >= nextCheck then
+        nextCheck = os.time() + 1
+        if not zpDialogs.conflict then
+            if externalLoaded() then
+                zpDialogs.conflict = true
+                pendingMode = nil
+                zpDialogs.old = nil
+            elseif loadDll() then
+                zpDialogs.old = readState()
+                if applyPending and not pendingMode and zpDialogs.old ~= nil and not sampIsDialogActive() then
+                    applyPending = false
+                    if zpDialogs.old ~= config.dialogs.old and not setMode(config.dialogs.old) then reportError() end
+                end
+            end
+        end
+    end
+    if not zpDialogs.conflict and zpDialogs.old and os.time() >= menusRefresh then
+        applyMenus(true)
+    elseif menusApplied and (zpDialogs.old == false or zpDialogs.conflict) then
+        applyMenus(false)
+    end
+    if zpDialogs.old and not zpDialogs.conflict then
+        if not nativeAttempted then
+            nativeAttempted = true
+            local ok,err=nativeCursor.install()
+            if not ok then
+                print('[zoopark] native cursor: '..tostring(err))
+                msg('CursorPatch: несовместимый клиент. Подробности в moonloader.log', 'bad')
+            end
+        end
+        if nativeCursor.installed then
+            local ok,err=pcall(nativeCursor.tick,not renderWindow[0])
+            if not ok then
+                print('[zoopark] native cursor: '..tostring(err))
+                nativeCursor.uninstall()
+            end
+        end
+    else
+        nativeAttempted = false
+        if nativeCursor.installed then nativeCursor.uninstall() end
+    end
+end
+
+function zpDialogs.stop(quitGame)
+    pcall(nativeCursor.uninstall)
+    if quitGame then return end
+    if menusApplied then applyMenus(false) end
+    if not zpDialogs.conflict and restoreCef ~= nil and toggleFn then
+        pcall(toggleFn, restoreCef and 0 or 1)
+    end
+end
+
+local function formatWithDots(num)
+    num = math.floor(tonumber(num) or 0)
+    local rev = tostring(num):reverse():gsub('(%d%d%d)', '%1.')
+    local s = rev:reverse()
+    if s:sub(1, 1) == '.' then s = s:sub(2) end
+    return s
+end
+
+local function parseK(str)
+    str = tostring(str or ''):gsub('%.', '')
+    return tonumber(str) or 0
+end
+
+local function buildMoney(m, kk, k)
+    local total = 0
+    if m then total = total + (tonumber(m) or 0) * 1000000000 end
+    if kk then total = total + (tonumber(kk) or 0) * 1000000 end
+    if k then total = total + parseK(k) end
+    return formatWithDots(total)
+end
+
+local function convertMoneyTags(text)
+    if type(text) ~= 'string' or text == '' then return text end
+    text = text:gsub(':M:%s*(%d+)%s*:KK:%s*(%d+)%s*:K:%s*([%d%.]+)', function(m, kk, k) return buildMoney(m, kk, k) end)
+    text = text:gsub(':M:%s*(%d+)%s*:KK:%s*(%d+)', function(m, kk) return buildMoney(m, kk, nil) end)
+    text = text:gsub(':M:%s*(%d+)%s*:K:%s*([%d%.]+)', function(m, k) return buildMoney(m, nil, k) end)
+    text = text:gsub(':KK:%s*(%d+)%s*:K:%s*([%d%.]+)', function(kk, k) return buildMoney(nil, kk, k) end)
+    text = text:gsub(':M:%s*(%d+)', function(m) return buildMoney(m, nil, nil) end)
+    text = text:gsub(':KK:%s*(%d+)', function(kk) return buildMoney(nil, kk, nil) end)
+    text = text:gsub(':K:%s*([%d%.]+)', function(k) return buildMoney(nil, nil, k) end)
+    return text
+end
+
+local function convertCashTags(text)
+    if type(text) ~= 'string' or text == '' then return text end
+    text = text:gsub(':CASH:%s*([%d%.]+)', function(v) return formatWithDots(parseK(v)) end)
+    return text
+end
+
+function zpDialogs.convert(id, style, title, button1, button2, text)
+    if not zpDialogs.old or zpDialogs.conflict then return end
+
+    if style == 6 then
+        return { id, 1, convertMoneyTags(title), button1, button2, convertMoneyTags(text) }
+    end
+
+    if style == 8 then
+        title = convertCashTags(title)
+        text = convertCashTags(text)
+        if pendingCurrencyInfo then
+            local info = pendingCurrencyInfo
+            pendingCurrencyInfo = nil
+            if info.money then
+                text = text .. ('\n{FFFFFF}Доступно: {FFD700}%s'):format(formatWithDots(info.money))
+            end
+            if info.minMoney and info.maxMoney then
+                text = text .. ('\n{AAAAAA}Лимит: %s - %s'):format(
+                    formatWithDots(info.minMoney), formatWithDots(info.maxMoney))
+            end
+        end
+        return { id, 1, title, button1, button2, text }
+    end
+end
+
 end
 
 function zpCheckUpdate()
