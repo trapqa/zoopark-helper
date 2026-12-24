@@ -3970,6 +3970,7 @@ local function createNativeCursor()
         end
     end
     local function release()
+        S.releasedAt=nil
         S.rmb=false
         S.savedX,S.savedY=nil,nil
         S.prepareMouse=false
@@ -4130,6 +4131,7 @@ local function createNativeCursor()
     local function rightButton(down)
         if down then
             if S.rmb then return end
+            S.releasedAt=nil
             S.rmb=true
             S.dragging=nil
             if S.flags[1]~=0 then
@@ -4138,12 +4140,17 @@ local function createNativeCursor()
             elseif api.getMouse(S.point)~=0 then
                 S.savedX,S.savedY=S.point[0],S.point[1]
             end
-            cursorVisible(false)
+            if S.mouseShown~=false then cursorVisible(false) end
         else
             S.flags[1]=0
+            if S.rmb then S.releasedAt=getGameTimer() end
             if S.rmb and S.savedX then api.setMouse(S.savedX,S.savedY) end
             S.savedX,S.savedY=nil,nil
             S.rmb=false
+            if S.releasedAt then
+                if (getGameTimer()-S.releasedAt)%4294967296<50 then return end
+                S.releasedAt=nil
+            end
             if S.mouseShown~=true then cursorVisible(true) end
         end
     end
