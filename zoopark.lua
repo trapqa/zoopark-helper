@@ -18,8 +18,8 @@ local wm = require 'windows.message'
 local new, str, sizeof = imgui.new, ffi.string, ffi.sizeof
 local imgLogo = nil
 
-version = '1.8.2'
-version_n = 10802
+version = '1.8.3'
+version_n = 10803
 
 
 textures = {
@@ -3185,6 +3185,8 @@ function ev.onSendCommand(str)
             return false
         end
     end
+
+    if cmd == 'time' and args == '' then zpDialogs.requestOldTime() end
 end
 
 function wpResetState()
@@ -4472,10 +4474,6 @@ function zpDialogs.toggle()
     verifyMode()
 end
 
-local function extractNumber(text, key)
-    return tonumber(text:match('"' .. key .. '"%s*:%s*(%-?[%d%.]+)'))
-end
-
 local function closeTimeWidget()
     local bs = raknetNewBitStream()
     local ok, err = pcall(function()
@@ -4489,47 +4487,121 @@ local function closeTimeWidget()
     if not ok then error(err) end
 end
 
-local function setupArizonaEvents()
-    local ok, acef = pcall(require, 'arizona-events')
-    if not ok or type(acef) ~= 'table' then
-        print('[zoopark] arizona-events unavailable; legacy /time cannot be displayed')
-        return
+-- OldTime uses the normal /time response. No global Arizona event parser.
+local oldTimeRequest
+local oldTimeTimeout = 5
+local oldTimeLimit = 8192
+
+local function oldTimeActive()
+    return zpDialogs.old and not zpDialogs.conflict and not pendingMode
+end
+
+function zpDialogs.requestOldTime()
+    if oldTimeActive() then oldTimeRequest = uiClock() end
+end
+
+local function expireOldTime(now)
+    if not oldTimeRequest then return end
+    if not oldTimeActive() or now < oldTimeRequest then
+        oldTimeRequest = nil
+    elseif now - oldTimeRequest >= oldTimeTimeout then
+        oldTimeRequest = nil
+        print('[zoopark] OldTime: no matching /time reply, kept the original display')
     end
-    local previous = acef.onArizonaDisplay
-    acef.onArizonaDisplay = function(packet, ...)
-        if previous then
-            local ret = previous(packet, ...)
-            if ret ~= nil then return ret end
-        end
-        local text = packet and packet.text
-        if not zpDialogs.old or zpDialogs.conflict or type(text) ~= 'string' then return end
+end
 
-        
-        local played = tonumber(text:match('"playedHour"%s*:%s*(%d+)'))
-        if played then
-            local applied, err = pcall(function()
-                local serverTime = os.time() + 3 * 3600
-                local t = os.date('!*t', serverTime)
-                printStyledString(
-                    ('~y~%02d %s~n~~w~%02d:%02d~n~ ~g~ Played ~w~%d min.'):format(
-                        t.day, os.date('!%B', serverTime), t.hour, t.min, math.floor(played / 60)),
-                    1500, 2)
-                closeTimeWidget()
-            end)
-            if applied then return false end
-            print('[zoopark] legacy /time: ' .. tostring(err))
-            return
-        end
+-- Limit native reads to the display layout from the supplied init.lua.
+local function readTimeDisplay(bs)
+    local bits = raknetBitStreamGetNumberOfBitsUsed(bs)
+    if bits < 80 or bits > (oldTimeLimit * 2 + 64) * 8 then return end
+    raknetBitStreamSetReadOffset(bs, 0)
+    if raknetBitStreamReadInt8(bs) % 256 ~= 220 or raknetBitStreamReadInt8(bs) ~= 17 then return end
+    raknetBitStreamIgnoreBits(bs, 32)
+    local size = raknetBitStreamReadInt16(bs) % 65536
+    local encoded = raknetBitStreamReadInt8(bs)
+    if size < 16 or size > oldTimeLimit then return end
+    local remaining = raknetBitStreamGetNumberOfUnreadBits(bs)
+    if remaining ~= bits - 72 then return end
+    local text
+    if encoded == 0 then
+        if remaining ~= size * 8 then return end
+        text = raknetBitStreamReadString(bs, size)
+    elseif encoded == 1 then
+        if remaining < 8 or remaining > (size * 2 + 32) * 8 then return end
+        text = raknetBitStreamDecodeString(bs, size + 1)
+    end
+    if type(text) ~= 'string' then return end
+    if #text == size then return text end
+end
 
-        if text:find('"minMoney"', 1, true) and text:find('"maxMoney"', 1, true) then
-            pendingCurrencyInfo = {
-                minMoney = extractNumber(text, 'minMoney'),
-                maxMoney = extractNumber(text, 'maxMoney'),
-                money = extractNumber(text, 'money'),
-            }
+local function timePayload(text)
+    if not text:find('playedHour', 1, true) then return end
+    local payload = text:match('^%s*(.-)%s*$')
+    -- Accept a single display event or an already unpacked JSON object/array.
+    if payload:sub(1, 1) ~= '[' and payload:sub(1, 1) ~= '{' then
+        local name, arg = payload:match([[^window%.executeEvent%s*%(%s*['"]([%w_%.:%-]+)['"]%s*,%s*(.-)%s*%);?%s*$]])
+        if not name or not arg or arg:find('window.executeEvent', 1, true) then return end
+        local quote = arg:sub(1,1)
+        if quote == string.char(96) or quote == "'" or quote == '"' then
+            if arg:sub(-1) ~= quote then return end
+            arg = arg:sub(2, -2)
+            if quote == '"' then arg = arg:gsub([[\"]], '"') end
+        end
+        payload = arg
+    end
+    if not payload:find('"playedHour"', 1, true) then return end
+    local ok, obj = pcall(decodeJson, payload)
+    if not ok or type(obj) ~= 'table' then return end
+    -- Time data can be the object itself or one of the event's arguments.
+    local value = obj.playedHour
+    for _, arg in ipairs(obj) do
+        if type(arg) == 'table' and arg.playedHour ~= nil then
+            if value ~= nil then return end
+            value = arg.playedHour
+        end
+    end
+    if type(value) == 'string' and value:match('^%d+$') then value = tonumber(value) end
+    if type(value) == 'number' and value >= 0 and value <= 2147483647 and value % 1 == 0 then
+        return value
+    end
+end
+
+local function showOldTime(played)
+    local stamp = os.time() + 3 * 3600
+    local t = os.date('!*t', stamp)
+    printStyledString(
+        ('~y~%02d %s~n~~w~%02d:%02d~n~ ~g~ Played ~w~%d min.'):format(
+            t.day, os.date('!%B', stamp), t.hour, t.min, math.floor(played / 60)),
+        1500, 2)
+    closeTimeWidget()
+end
+
+local function handleTimeReply(bs)
+    expireOldTime(uiClock())
+    if not oldTimeRequest or not bs or bs == 0 then return end
+    local original = raknetBitStreamGetReadOffset(bs)
+    if type(original) ~= 'number' or original < 0 then return end
+    local ok, text = pcall(readTimeDisplay, bs)
+    raknetBitStreamSetReadOffset(bs, original)
+    if not ok or not text then return end
+    local played = timePayload(text)
+    if played == nil then return end
+    oldTimeRequest = nil
+    showOldTime(played)
+    return false
+end
+
+local function setupOldTime()
+    addEventHandler('onReceivePacket', function(id, bs)
+        if id ~= 220 or not oldTimeRequest then return end
+        local ok, result = pcall(handleTimeReply, bs)
+        if not ok then
+            oldTimeRequest = nil
+            print('[zoopark] OldTime: display unavailable, kept the original window')
+        elseif result == false then
             return false
         end
-    end
+    end)
 end
 
 local function syncDialogs()
@@ -4558,6 +4630,7 @@ local function syncDialogs()
 end
 
 local function queueRefresh()
+    oldTimeRequest = nil
     local now = uiClock()
     fastUntil, nextCheck, menusRefresh = now + 12, 0, 0
     pendingCurrencyInfo = nil
@@ -4595,7 +4668,7 @@ function zpDialogs.init()
     elseif config.dialogs.old then
         reportError()
     end
-    setupArizonaEvents()
+    setupOldTime()
     queueRefresh()
 end
 
@@ -4607,6 +4680,7 @@ end
 
 function zpDialogs.tick()
     local now = uiClock()
+    if oldTimeRequest then expireOldTime(now) end
     local gs = sampGetGamestate()
     if gs ~= lastGamestate then
         lastGamestate = gs
@@ -4645,6 +4719,7 @@ function zpDialogs.tick()
 end
 
 function zpDialogs.stop(quitGame)
+    oldTimeRequest = nil
     pcall(nativeCursor.uninstall)
     if quitGame then return end
     if menusApplied then applyMenus(false) end
