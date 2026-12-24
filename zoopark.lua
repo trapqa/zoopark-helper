@@ -2991,7 +2991,7 @@ function main()
         os.rename(getGameDirectory() .. "/moonloader/" .. thisScript().filename,
                   getGameDirectory() .. "/moonloader/zoopark.lua")
     end
-    msg('Загружен! Активация: ' .. badcolor .. 'F2 {ffffff}или ' ..  badcolor ..'/zoopark', "bad")
+    print('[zoopark] Загружен! Активация: F2 или /zoopark')
 
     addEventHandler('onWindowMessage', function(var_msg, wparam, lparam)
         if (var_msg==0x0204 or var_msg==0x0206) and not renderWindow[0] then zpDialogs.press() end
@@ -4702,7 +4702,6 @@ function zpDialogs.tick()
             local ok,err=nativeCursor.install()
             if not ok then
                 print('[zoopark] native cursor: '..tostring(err))
-                msg('CursorPatch: несовместимый клиент. Подробности в moonloader.log', 'bad')
             end
         end
         if nativeCursor.installed then
